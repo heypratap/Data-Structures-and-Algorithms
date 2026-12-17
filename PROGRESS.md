@@ -59,7 +59,7 @@
 
 | # | Date | Problem | Difficulty | Approach | Status |
 |---|------|---------|------------|----------|--------|
-| 01 | 17 Dec | Count Digits | Easy | — | 🟡 |
+| 01 | 18 Dec 2026 | [Count Digits](./01-Mathematics/CountDigits.java) | Easy | While and Do-While | 🟢 |
 
 ### Status Guide
 
