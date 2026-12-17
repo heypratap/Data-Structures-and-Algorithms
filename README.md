@@ -134,6 +134,6 @@ daily learning, mistakes and revision schedules.
 - [GitHub](https://github.com/heypratap)
 - [LeetCode](https://leetcode.com/u/heypratap)
 - [LinkedIn](https://www.linkedin.com/in/heypratap)
-- [X/Twitter](https://leetcode.com/u/heypruhtap)
+- [X/Twitter](https://x.com/heypruhtap)
 
 ---
