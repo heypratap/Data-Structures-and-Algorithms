@@ -60,6 +60,7 @@
 | # | Date | Problem | Difficulty | Approach | Status |
 |---|------|---------|------------|----------|--------|
 | 01 | 18 Dec 2026 | [Count Digits](./01-Mathematics/CountDigits.java) | Easy | While and Do-While | 🟢 |
+| 02 | 18 Dec 2026 | [Sum of Digits](./01-Mathematics/SumOfDigits.java) | Easy | Iteration and Recursion | 🟢 |
 
 ### Status Guide
 
