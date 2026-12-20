@@ -95,7 +95,7 @@ Each solution aims to include:
 Clone the repository.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/dsa-in-java.git
+git clone https://github.com/heypratap/dsa-in-java.git
 ```
 
 Navigate to a topic folder.
