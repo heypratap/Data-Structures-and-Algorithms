@@ -25,7 +25,7 @@ public class SumOfDigits {
     public static int sumOfDigitsIterative(int n) {
 
         // Approach 1: While loop
-        int sum = 0;
+        int sum = 0; // 0 is additive identity
         while (n > 0) {
             int digit = n % 10;
             sum += digit;
