@@ -10,17 +10,17 @@
 
 | Difficulty | Target | Solved |
 |------------|--------|--------|
-| Easy       | 150    | 0      |
+| Easy       | 150    | 6      |
 | Medium     | 220    | 0      |
 | Hard       | 80     | 0      |
-| Total      | 450    | 0      |
+| Total      | 450    | 6      |
 
 ## 2. Topic-wise Progress
 
 | Topic | Solved | Status |
 |-------|--------|--------|
 | Time & Space Complexity | — | ✅ Completed |
-| Mathematics | 0 | 🟡 In Progress |
+| Mathematics | 6 | 🟡 In Progress |
 | Patterns | 0 | ⬜ Pending |
 | Recursion | 0 | ⬜ Pending |
 | Bit Manipulation | 0 | ⬜ Pending |
@@ -54,6 +54,16 @@
 |------|-------|----------------|
 | 14 Dec | Foundations | Time and Space Complexity |
 | 17 Dec | Mathematics | Digit extraction, removal and manipulation |
+| 18 Dec | Mathematics | Counting digits using while and do-while loops |
+| 18 Dec | Mathematics | Sum of digits using iteration and recursion |
+| 18 Dec | Recursion | Base cases, recursive calls and stack unwinding |
+| 20 Dec | Mathematics | Product of digits and multiplicative identity |
+| 20 Dec | Optimization | Early termination and single traversal |
+| 20 Dec | Mathematics | Solved LeetCode 1281 using loop fusion |
+| 20 Dec | Mathematics | Counting even and odd digits |
+| 20 Dec | Bit Manipulation | Checking parity using bitwise AND |
+| 21 Dec | Mathematics | Finding largest and smallest digits |
+| 21 Dec | Optimization | Minimum and maximum initialization using constraints |
 
 ## 4. Problem Solving Tracker
 
@@ -62,6 +72,9 @@
 | 01 | 18 Dec 2026 | [Count Digits](./01-Mathematics/CountDigits.java) | Easy | While and Do-While | 🟢 |
 | 02 | 18 Dec 2026 | [Sum of Digits](./01-Mathematics/SumOfDigits.java) | Easy | Iteration and Recursion | 🟢 |
 | 03 | 20 Dec 2026 | [Product of Digits](./01-Mathematics/ProductOfDigits.java) | Easy | Iteration and Recursion | 🟢 |
+| 04 | 20 Dec 2026 | [Subtract Product and Sum (LC 1281)](./01-Mathematics/SubtractProductAndSum.java) | Easy | Single Traversal | 🟢 |
+| 05 | 20 Dec 2026 | [Count Even and Odd Digits](./01-Mathematics/CountEvenOddDigits.java) | Easy | Digit Extraction and Parity Check | 🟢 |
+| 06 | 21 Dec 2026 | [Largest and Smallest Digit](./01-Mathematics/LargestSmallestDigit.java) | Easy | Minimum and Maximum Tracking | 🟢 |
 
 ### Status Guide
 
@@ -70,28 +83,75 @@
 - 🔴 Needed solution
 - 🟡 In progress
 
-## 5. Revision Tracker
-
-| Problem | Day 1 | Day 3 | Day 7 | Day 15 | Day 30 |
-|---------|-------|-------|-------|--------|--------|
-| Count Digits | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-
-## 6. Mistakes and Learnings
+## 5. Mistakes and Learnings
 
 ### Time Complexity
 
 - Always check loop initialization, condition and update.
 - A single loop can have logarithmic complexity.
 - An infinite loop does not necessarily consume increasing memory.
+- Repeatedly dividing a positive number by 10 results in O(log n) time complexity.
+- Early termination can improve performance without changing worst-case complexity.
+- Multiple operations can be combined into a single traversal.
+
+### Space Complexity
+
+- Always consider recursive call stack memory.
+- Fixed-size arrays require O(1) space.
+- An array of length n requires O(n) space.
+- Iterative digit traversal requires O(1) auxiliary space.
+- Recursive digit traversal requires O(log n) auxiliary space.
 
 ### Mathematics
 
-- n % 10 extracts the last digit.
-- n / 10 removes the last digit.
-- n * 10 + digit appends a digit.
+- `n % 10` extracts the last digit.
+- `n / 10` removes the last digit.
+- `n * 10 + digit` appends a digit.
 - Remember to handle zero as an edge case.
+- Zero is an even number.
+- Zero is considered a single-digit number.
+- Initialize the sum with 0 (additive identity).
+- Initialize the product with 1 (multiplicative identity).
+- A do-while loop executes at least once.
+- The number of digits in a positive integer is floor(log10(n)) + 1.
+- Initialize minimum and maximum values according to input constraints.
+- Decimal digits always lie between 0 and 9.
+- Finding both 0 and 9 allows early termination in digit min-max problems.
 
-## 7. Milestones
+### Recursion
+
+- Every recursive solution requires a terminating base case.
+- Each recursive call must move towards the base case.
+- Missing termination can cause StackOverflowError.
+- Understand how stack unwinding produces the final result.
+- Choose the base case according to the mathematical operation.
+
+### Bit Manipulation
+
+- `(n & 1) == 0` checks whether a number is even.
+- `(n & 1) == 1` checks whether a number is odd.
+- The least significant bit determines integer parity.
+
+### Java Specific Learnings
+
+- Integer division truncates towards zero.
+- A non-zero remainder follows the sign of the dividend.
+- Multiplication does not support short-circuit evaluation.
+- `Math.abs(Integer.MIN_VALUE)` returns Integer.MIN_VALUE.
+- Convert an operand to long before multiplication to prevent int overflow.
+- Always analyze constraints before choosing a data type.
+
+### Problem-Solving Improvements
+
+- Avoid redundant conditions.
+- Use descriptive variable and method names.
+- Consider edge cases before implementation.
+- Analyze both time and space complexity.
+- Explore alternative approaches.
+- Apply early termination whenever the final result is guaranteed.
+- Document the approach and reasoning behind each solution.
+
+## 6. Milestones
 
 - [ ] Solve 10 problems
 - [ ] Solve 25 problems
