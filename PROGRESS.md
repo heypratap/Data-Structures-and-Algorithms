@@ -10,17 +10,17 @@
 
 | Difficulty | Target | Solved |
 |------------|--------|--------|
-| Easy       | 150    | 6      |
+| Easy       | 150    | 7      |
 | Medium     | 220    | 0      |
 | Hard       | 80     | 0      |
-| Total      | 450    | 6      |
+| Total      | 450    | 7      |
 
 ## 2. Topic-wise Progress
 
 | Topic | Solved | Status |
 |-------|--------|--------|
 | Time & Space Complexity | — | ✅ Completed |
-| Mathematics | 6 | 🟡 In Progress |
+| Mathematics | 7 | 🟡 In Progress |
 | Patterns | 0 | ⬜ Pending |
 | Recursion | 0 | ⬜ Pending |
 | Bit Manipulation | 0 | ⬜ Pending |
@@ -64,6 +64,9 @@
 | 20 Dec | Bit Manipulation | Checking parity using bitwise AND |
 | 21 Dec | Mathematics | Finding largest and smallest digits |
 | 21 Dec | Optimization | Minimum and maximum initialization using constraints |
+| 21 Dec | Mathematics | Counting the frequency of a given digit |
+| 21 Dec | Arrays | Introduction to frequency arrays and direct indexing |
+| 21 Dec | Space Complexity | Understanding fixed-size arrays and constant space |
 
 ## 4. Problem Solving Tracker
 
@@ -75,6 +78,7 @@
 | 04 | 20 Dec 2026 | [Subtract Product and Sum (LC 1281)](./01-Mathematics/SubtractProductAndSum.java) | Easy | Single Traversal | 🟢 |
 | 05 | 20 Dec 2026 | [Count Even and Odd Digits](./01-Mathematics/CountEvenOddDigits.java) | Easy | Digit Extraction and Parity Check | 🟢 |
 | 06 | 21 Dec 2026 | [Largest and Smallest Digit](./01-Mathematics/LargestSmallestDigit.java) | Easy | Minimum and Maximum Tracking | 🟢 |
+| 07 | 21 Dec 2026 | [Frequency of a Digit](./01-Mathematics/DigitFrequency.java) | Easy | Digit Extraction and Counting | 🟢 |
 
 ### Status Guide
 
@@ -101,6 +105,8 @@
 - An array of length n requires O(n) space.
 - Iterative digit traversal requires O(1) auxiliary space.
 - Recursive digit traversal requires O(log n) auxiliary space.
+- O(10), O(26) and O(256) simplify to O(1).
+- Space complexity depends on memory growth relative to input size.
 
 ### Mathematics
 
@@ -117,11 +123,21 @@
 - Initialize minimum and maximum values according to input constraints.
 - Decimal digits always lie between 0 and 9.
 - Finding both 0 and 9 allows early termination in digit min-max problems.
+- Counting occurrences generally requires processing every digit.
+- Searching for existence allows termination after the first match.
+
+### Frequency Arrays
+
+- Use values as indices when the value range is small and known.
+- A frequency array of size 10 can store all decimal digit frequencies.
+- Java initializes integer array elements to zero.
+- `frequency[digit]++` increments the occurrence count of a digit.
+- Frequency lookup using an array index takes O(1) time.
 
 ### Recursion
 
 - Every recursive solution requires a terminating base case.
-- Each recursive call must move towards the base case.
+- Each recursive call must progress towards the base case.
 - Missing termination can cause StackOverflowError.
 - Understand how stack unwinding produces the final result.
 - Choose the base case according to the mathematical operation.
@@ -150,6 +166,7 @@
 - Explore alternative approaches.
 - Apply early termination whenever the final result is guaranteed.
 - Document the approach and reasoning behind each solution.
+- Distinguish between edge case handling and early termination.
 
 ## 6. Milestones
 

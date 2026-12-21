@@ -324,6 +324,78 @@ x \times 0 = 0
 $$
 
 ---
+---
+
+### Problem 07 — Frequency of a Digit
+
+[View Solution](../01-Mathematics/DigitFrequency.java)
+
+### Mistake 11 — Confusing edge cases with early termination
+
+Initially, I considered handling n = 0 and d = 0
+as an opportunity for early termination.
+
+```java
+if (n == 0 && d == 0) {
+    return 1;
+}
+```
+
+This handles a special input before the traversal begins.
+
+While counting occurrences, the remaining digits may
+contain additional matches.
+
+### Learning
+
+- Searching for existence can stop after the first match.
+- Counting occurrences generally requires a complete traversal.
+- Edge case handling and early termination serve different purposes.
+
+---
+
+### Mistake 12 — Confusion about fixed-size array complexity
+
+Initially, I considered an array of size 10 to have
+O(n) or O(10) space complexity.
+
+```java
+int[] frequency = new int[10];
+```
+
+### Correction
+
+The size of the array remains constant regardless of
+the number of digits in the input.
+
+Therefore, O(10) simplifies to O(1).
+
+| Array | Space Complexity |
+|-------|------------------|
+| int[10] | O(1) |
+| int[26] | O(1) |
+| int[256] | O(1) |
+| int[n] | O(n) |
+| int[n][n] | O(n²) |
+
+### Learning — Frequency Arrays
+
+A frequency array stores the occurrence count of each
+value using that value as an index.
+
+```java
+int[] frequency = new int[10];
+
+int digit = n % 10;
+
+frequency[digit]++;
+```
+
+- Decimal digits have a fixed range from 0 to 9.
+- Integer arrays are initialized with zero by default.
+- Updating a frequency takes O(1) time.
+- Accessing a frequency takes O(1) time.
+- A frequency array of size 10 requires O(1) space.
 
 ### Problem 04 — Subtract the Product and Sum of Digits
 
