@@ -330,6 +330,81 @@ $$
 
 [View Solution](../01-Mathematics/DigitFrequency.java)
 
+---
+
+### Problem 08 — Frequency of All Digits
+
+[View Solution](../01-Mathematics/DigitFrequency.java)
+
+### Mistake 13 — Redundant zero check inside a do-while loop
+
+While implementing digit frequency counting, I added
+an explicit condition inside a do-while loop.
+
+```java
+if (n == 0 && d == 0) {
+    return 1;
+}
+```
+
+### Correction
+
+A do-while loop already processes the input at least once.
+
+```java
+do {
+    int digit = n % 10;
+
+    if (digit == d) {
+        count++;
+    }
+
+    n /= 10;
+
+} while (n > 0);
+```
+
+This automatically handles zero correctly.
+
+### Learning — Direct Addressing
+
+When values belong to a small, known range,
+they can be used directly as array indices.
+
+```java
+int[] frequency = new int[10];
+
+do {
+    int digit = n % 10;
+    frequency[digit]++;
+    n /= 10;
+} while (n > 0);
+```
+
+### Why is this safe?
+
+- Every decimal digit belongs to the range 0 to 9.
+- An array of length 10 has valid indices from 0 to 9.
+- Every extracted digit is a valid index for non-negative inputs.
+
+### Complexity
+
+| Operation | Complexity |
+|-----------|------------|
+| Building frequency array | O(log n) |
+| Updating frequency | O(1) |
+| Accessing frequency | O(1) |
+| Auxiliary space | O(1) |
+
+### Future Applications
+
+- Finding duplicates
+- Character frequency counting
+- Checking anagrams
+- Finding missing elements
+- Finding the most frequent element
+- Sliding window problems
+
 ### Mistake 11 — Confusing edge cases with early termination
 
 Initially, I considered handling n = 0 and d = 0
