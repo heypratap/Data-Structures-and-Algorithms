@@ -10,17 +10,17 @@
 
 | Difficulty | Target | Solved |
 |------------|--------|--------|
-| Easy       | 150    | 7      |
+| Easy       | 150    | 9      |
 | Medium     | 220    | 0      |
 | Hard       | 80     | 0      |
-| Total      | 450    | 7      |
+| Total      | 450    | 9      |
 
 ## 2. Topic-wise Progress
 
 | Topic | Solved | Status |
 |-------|--------|--------|
 | Time & Space Complexity | — | ✅ Completed |
-| Mathematics | 7 | 🟡 In Progress |
+| Mathematics | 9 | 🟡 In Progress |
 | Patterns | 0 | ⬜ Pending |
 | Recursion | 0 | ⬜ Pending |
 | Bit Manipulation | 0 | ⬜ Pending |
@@ -67,6 +67,12 @@
 | 21 Dec | Mathematics | Counting the frequency of a given digit |
 | 21 Dec | Arrays | Introduction to frequency arrays and direct indexing |
 | 21 Dec | Space Complexity | Understanding fixed-size arrays and constant space |
+| 21 Dec | Mathematics | Counting all digit frequencies in a single traversal |
+| 21 Dec | Arrays | Direct addressing and constant-time frequency lookup |
+| 22 Dec | Mathematics | Reversing numbers using arithmetic operations |
+| 22 Dec | Mathematics | Number reconstruction and handling trailing zeros |
+| 22 Dec | Java | Understanding signed remainder and negative number reversal |
+| 22 Dec | Data Types | Analyzing integer overflow using problem constraints |
 
 ## 4. Problem Solving Tracker
 
@@ -79,6 +85,8 @@
 | 05 | 20 Dec 2026 | [Count Even and Odd Digits](./01-Mathematics/CountEvenOddDigits.java) | Easy | Digit Extraction and Parity Check | 🟢 |
 | 06 | 21 Dec 2026 | [Largest and Smallest Digit](./01-Mathematics/LargestSmallestDigit.java) | Easy | Minimum and Maximum Tracking | 🟢 |
 | 07 | 21 Dec 2026 | [Frequency of a Digit](./01-Mathematics/DigitFrequency.java) | Easy | Digit Extraction and Counting | 🟢 |
+| 08 | 21 Dec 2026 | [Frequency of All Digits](./01-Mathematics/DigitFrequency.java) | Easy | Frequency Array and Direct Addressing | 🟠 |
+| 09 | 22 Dec 2026 | [Reverse a Number](./01-Mathematics/ReverseNumber.java) | Easy | Digit Extraction and Number Reconstruction | 🟢 |
 
 ### Status Guide
 
@@ -125,6 +133,11 @@
 - Finding both 0 and 9 allows early termination in digit min-max problems.
 - Counting occurrences generally requires processing every digit.
 - Searching for existence allows termination after the first match.
+- Multiplying by 10 shifts decimal digits one position to the left.
+- `reversed = reversed * 10 + digit` reconstructs a number.
+- Trailing zeros become leading zeros after reversal.
+- Leading zeros do not affect an integer's numerical value.
+- Check the maximum possible reversed value for integer overflow.
 
 ### Frequency Arrays
 
@@ -133,6 +146,9 @@
 - Java initializes integer array elements to zero.
 - `frequency[digit]++` increments the occurrence count of a digit.
 - Frequency lookup using an array index takes O(1) time.
+- Direct addressing uses values as array indices.
+- Verify that every possible value is a valid array index.
+- A single traversal can calculate the frequency of every digit.
 
 ### Recursion
 
@@ -156,6 +172,9 @@
 - `Math.abs(Integer.MIN_VALUE)` returns Integer.MIN_VALUE.
 - Convert an operand to long before multiplication to prevent int overflow.
 - Always analyze constraints before choosing a data type.
+- `while (n != 0)` supports digit traversal for positive and negative integers.
+- Negative numbers can be reversed directly using Java's remainder behavior.
+- Applying Math.abs() removes the original sign.
 
 ### Problem-Solving Improvements
 
@@ -167,6 +186,9 @@
 - Apply early termination whenever the final result is guaranteed.
 - Document the approach and reasoning behind each solution.
 - Distinguish between edge case handling and early termination.
+- Avoid explicit zero checks when a do-while loop already handles them.
+- Document every approach separately.
+- Justify overflow analysis mathematically using problem constraints.
 
 ## 6. Milestones
 

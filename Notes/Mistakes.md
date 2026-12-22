@@ -1,11 +1,29 @@
 # DSA — Mistakes and Learnings
 
 A collection of mistakes I made while solving DSA problems,
-their corrections and important concepts to remember.
+their corrections, alternative approaches and important
+concepts to remember during interview preparation.
 
 - Language: Java
 - Started: 14 December 2026
-- Last Updated: 21 December 2026
+- Last Updated: 22 December 2026
+- Problems Solved: 9
+- Mistakes Documented: 14
+- Current Topic: Mathematics
+
+---
+
+## Table of Contents
+
+1. [Time Complexity](#1-time-complexity)
+2. [Space Complexity](#2-space-complexity)
+3. [Mathematics and Digit Manipulation](#3-mathematics-and-digit-manipulation)
+4. [Recursion](#4-recursion)
+5. [Java Specific Mistakes](#5-java-specific-mistakes)
+6. [Important Mathematical Patterns](#6-important-mathematical-patterns)
+7. [Code Quality Improvements](#7-code-quality-improvements)
+8. [Problem-Solving Checklist](#8-problem-solving-checklist)
+9. [Key Takeaways](#9-key-takeaways)
 
 ---
 
@@ -35,6 +53,9 @@ For n = 16, the values are:
 Total iterations = 5
 
 Time Complexity: O(log n)
+
+For the general pattern, assuming no integer overflow,
+the number of iterations is floor(log₂(n)) + 1.
 
 ### Learning
 
@@ -89,6 +110,34 @@ for (long i = 1; i < n; i *= 2) {
 - Ensure the update statement progresses towards termination.
 - An infinite loop does not necessarily consume increasing memory.
 - Consider integer overflow when multiplying loop variables.
+- Always perform a dry run for unusual update conditions.
+
+---
+
+### Learning — Nested Loops
+
+```java
+for (int i = 0; i < n; i++) {
+
+    for (long j = 1; j <= n; j *= 2) {
+        System.out.println(j);
+    }
+}
+```
+
+For n = 32:
+
+- Outer loop executes 32 times.
+- Inner loop executes 6 times per outer iteration.
+- Total print operations = 32 × 6 = 192.
+
+Time Complexity: O(n log n)
+
+### Learning
+
+- Nested loops do not always have O(n²) complexity.
+- Analyze the number of iterations of each loop.
+- Check whether the inner loop depends on the outer loop.
 
 ---
 
@@ -124,6 +173,7 @@ flowchart TD
     B --> C["sumOfDigits(58)"]
     C --> D["sumOfDigits(5)"]
     D --> E["sumOfDigits(0)"]
+    E --> F["Base case returns 0"]
 ```
 
 Maximum active calls = 5
@@ -135,12 +185,12 @@ Maximum active calls = 5
 
 ### Learning
 
-Always include maximum recursive call stack depth
+Always include the maximum recursive call stack depth
 when calculating auxiliary space complexity.
 
 ---
 
-### Learning — Fixed-size arrays
+### Learning — Fixed-Size Arrays
 
 ```java
 int[] arr = new int[2];
@@ -153,9 +203,19 @@ does not depend on the input.
 |-------------|------------------|
 | int[2] | O(1) |
 | int[10] | O(1) |
+| int[26] | O(1) |
 | int[100] | O(1) |
+| int[256] | O(1) |
 | int[n] | O(n) |
+| int[2 * n] | O(n) |
 | int[n][n] | O(n²) |
+
+### Learning
+
+- Space complexity measures memory growth relative to input size.
+- O(10), O(26) and O(256) simplify to O(1).
+- A large fixed-size array still has constant space complexity.
+- Constant space does not necessarily mean low memory usage.
 
 ---
 
@@ -174,7 +234,7 @@ Expected Output: 1
 A standard while loop with the condition `n > 0`
 will never execute when n is zero.
 
-### Approach 1 — Explicit condition
+### Approach 1 — Explicit Condition
 
 ```java
 if (n == 0) {
@@ -182,7 +242,7 @@ if (n == 0) {
 }
 ```
 
-### Approach 2 — Do-while loop
+### Approach 2 — Do-While Loop
 
 ```java
 int count = 0;
@@ -193,19 +253,37 @@ do {
 } while (n > 0);
 ```
 
-### Learning
-
-- Zero is a single-digit number.
-- A do-while loop executes at least once.
-- Integer division by 10 removes the last digit.
-
-### Mathematical Formula
+### Approach 3 — Mathematical Formula
 
 For positive integers:
 
 $$
 Digits = \lfloor \log_{10}(n) \rfloor + 1
 $$
+
+```java
+if (n == 0) {
+    return 1;
+}
+
+return (int) Math.log10(n) + 1;
+```
+
+### Learning
+
+- Zero is a single-digit number.
+- A do-while loop executes at least once.
+- Integer division by 10 removes the last digit.
+- Logarithmic formulas require special handling for zero.
+- Floating-point calculations may introduce precision limitations.
+
+### Complexity
+
+| Approach | Time | Space |
+|----------|------|-------|
+| While Loop | O(log n) | O(1) |
+| Do-While Loop | O(log n) | O(1) |
+| Math.log10 with fixed-width inputs | O(1) | O(1) |
 
 ---
 
@@ -238,15 +316,36 @@ return sum;
 
 The initial value of sum already handles zero.
 
+### Recursive Approach
+
+```java
+public static int sumOfDigits(int n) {
+
+    if (n == 0) {
+        return 0;
+    }
+
+    return (n % 10) + sumOfDigits(n / 10);
+}
+```
+
 ### Learning
 
 - Avoid unnecessary conditions.
 - Initialize the sum with zero.
 - Zero is the additive identity.
+- Recursive solutions require a valid base case.
 
 $$
 x + 0 = x
 $$
+
+### Complexity
+
+| Approach | Time | Auxiliary Space |
+|----------|------|-----------------|
+| Iterative | O(log n) | O(1) |
+| Recursive | O(log n) | O(log n) |
 
 ---
 
@@ -323,154 +422,25 @@ $$
 x \times 0 = 0
 $$
 
----
----
-
-### Problem 07 — Frequency of a Digit
-
-[View Solution](../01-Mathematics/DigitFrequency.java)
-
----
-
-### Problem 08 — Frequency of All Digits
-
-[View Solution](../01-Mathematics/DigitFrequency.java)
-
-### Mistake 13 — Redundant zero check inside a do-while loop
-
-While implementing digit frequency counting, I added
-an explicit condition inside a do-while loop.
+### Recursive Base Case
 
 ```java
-if (n == 0 && d == 0) {
-    return 1;
+if (n < 10) {
+    return n;
 }
 ```
 
-### Correction
-
-A do-while loop already processes the input at least once.
-
-```java
-do {
-    int digit = n % 10;
-
-    if (digit == d) {
-        count++;
-    }
-
-    n /= 10;
-
-} while (n > 0);
-```
-
-This automatically handles zero correctly.
-
-### Learning — Direct Addressing
-
-When values belong to a small, known range,
-they can be used directly as array indices.
-
-```java
-int[] frequency = new int[10];
-
-do {
-    int digit = n % 10;
-    frequency[digit]++;
-    n /= 10;
-} while (n > 0);
-```
-
-### Why is this safe?
-
-- Every decimal digit belongs to the range 0 to 9.
-- An array of length 10 has valid indices from 0 to 9.
-- Every extracted digit is a valid index for non-negative inputs.
+Returning zero after removing every digit would
+incorrectly make every product zero.
 
 ### Complexity
 
-| Operation | Complexity |
-|-----------|------------|
-| Building frequency array | O(log n) |
-| Updating frequency | O(1) |
-| Accessing frequency | O(1) |
-| Auxiliary space | O(1) |
-
-### Future Applications
-
-- Finding duplicates
-- Character frequency counting
-- Checking anagrams
-- Finding missing elements
-- Finding the most frequent element
-- Sliding window problems
-
-### Mistake 11 — Confusing edge cases with early termination
-
-Initially, I considered handling n = 0 and d = 0
-as an opportunity for early termination.
-
-```java
-if (n == 0 && d == 0) {
-    return 1;
-}
-```
-
-This handles a special input before the traversal begins.
-
-While counting occurrences, the remaining digits may
-contain additional matches.
-
-### Learning
-
-- Searching for existence can stop after the first match.
-- Counting occurrences generally requires a complete traversal.
-- Edge case handling and early termination serve different purposes.
+| Approach | Best Time | Worst Time | Auxiliary Space |
+|----------|-----------|------------|-----------------|
+| Iterative | O(1) | O(log n) | O(1) |
+| Recursive | O(1) | O(log n) | O(log n) |
 
 ---
-
-### Mistake 12 — Confusion about fixed-size array complexity
-
-Initially, I considered an array of size 10 to have
-O(n) or O(10) space complexity.
-
-```java
-int[] frequency = new int[10];
-```
-
-### Correction
-
-The size of the array remains constant regardless of
-the number of digits in the input.
-
-Therefore, O(10) simplifies to O(1).
-
-| Array | Space Complexity |
-|-------|------------------|
-| int[10] | O(1) |
-| int[26] | O(1) |
-| int[256] | O(1) |
-| int[n] | O(n) |
-| int[n][n] | O(n²) |
-
-### Learning — Frequency Arrays
-
-A frequency array stores the occurrence count of each
-value using that value as an index.
-
-```java
-int[] frequency = new int[10];
-
-int digit = n % 10;
-
-frequency[digit]++;
-```
-
-- Decimal digits have a fixed range from 0 to 9.
-- Integer arrays are initialized with zero by default.
-- Updating a frequency takes O(1) time.
-- Accessing a frequency takes O(1) time.
-- A frequency array of size 10 requires O(1) space.
 
 ### Problem 04 — Subtract the Product and Sum of Digits
 
@@ -512,7 +482,7 @@ Input: 105
 Product = 1 × 0 × 5 = 0
 Sum = 1 + 0 + 5 = 6
 
-Result = -6
+Result = 0 - 6 = -6
 ```
 
 The remaining digits are still required to calculate the sum.
@@ -521,8 +491,15 @@ The remaining digits are still required to calculate the sum.
 
 - Combine independent calculations in a single traversal.
 - Avoid repeated digit extraction.
+- Combining compatible loops is called loop fusion.
 - Apply early termination only when the remaining input
   cannot change the final result.
+
+### Complexity
+
+| Time Complexity | Space Complexity |
+|-----------------|------------------|
+| O(log n) | O(1) |
 
 ---
 
@@ -558,12 +535,34 @@ if ((digit & 1) == 0) {
 }
 ```
 
+### Understanding Binary Parity
+
+| Decimal | Binary | Last Bit | Type |
+|---------|--------|----------|------|
+| 0 | 0000 | 0 | Even |
+| 1 | 0001 | 1 | Odd |
+| 2 | 0010 | 0 | Even |
+| 3 | 0011 | 1 | Odd |
+| 4 | 0100 | 0 | Even |
+| 5 | 0101 | 1 | Odd |
+| 6 | 0110 | 0 | Even |
+| 7 | 0111 | 1 | Odd |
+| 8 | 1000 | 0 | Even |
+| 9 | 1001 | 1 | Odd |
+
 ### Learning
 
 - Every even integer has a least significant bit of 0.
 - Every odd integer has a least significant bit of 1.
 - Both approaches require O(1) time per digit.
 - Returning an array of size two requires constant space.
+- A do-while loop can handle the zero edge case automatically.
+
+### Complexity
+
+| Time Complexity | Space Complexity |
+|-----------------|------------------|
+| O(log n) | O(1) |
 
 ---
 
@@ -615,18 +614,357 @@ if (largest == 9 && smallest == 0) {
 Once both extreme values are found, no remaining
 digit can change the result.
 
+### Example
+
+Input: 876543209
+
+| Approach | Iterations |
+|----------|------------|
+| Original | 9 |
+| Optimized | 2 |
+
 ### Learning
 
 - Understand the possible range of input values.
 - Initialize minimum and maximum variables carefully.
 - Use independent comparisons when both values may
   need updating during the same iteration.
+- Stop processing when the best possible result is guaranteed.
+
+### Alternative Initialization for Arrays
+
+```java
+int largest = Integer.MIN_VALUE;
+int smallest = Integer.MAX_VALUE;
+```
+
+For a non-empty array:
+
+```java
+int largest = arr[0];
+int smallest = arr[0];
+```
+
+### Complexity
+
+| Best Case | Worst Case | Space |
+|-----------|------------|-------|
+| O(1) | O(log n) | O(1) |
+
+---
+
+### Problem 07 — Frequency of a Digit
+
+[View Solution](../01-Mathematics/DigitFrequency.java)
+
+### Mistake 11 — Confusing edge cases with early termination
+
+Initially, I considered handling n = 0 and d = 0
+as an opportunity for early termination.
+
+```java
+if (n == 0 && d == 0) {
+    return 1;
+}
+```
+
+This handles a special input before the traversal begins.
+
+While counting occurrences, the remaining digits may
+contain additional matches.
+
+### Correct Approach
+
+```java
+int count = 0;
+
+do {
+    int digit = n % 10;
+
+    if (digit == d) {
+        count++;
+    }
+
+    n /= 10;
+
+} while (n > 0);
+
+return count;
+```
+
+### Learning
+
+- Searching for existence can stop after the first match.
+- Counting occurrences generally requires a complete traversal.
+- Edge case handling and early termination serve different purposes.
+
+### Comparison
+
+| Problem | Early Termination |
+|---------|-------------------|
+| Product of Digits | When a zero digit is found |
+| Largest and Smallest Digit | When both 0 and 9 are found |
+| Frequency of a Digit | Generally requires complete traversal |
+| Check if a Digit Exists | When the first match is found |
+
+---
+
+### Mistake 12 — Confusion about fixed-size array complexity
+
+Initially, I considered an array of size 10 to have
+O(n) or O(10) space complexity.
+
+```java
+int[] frequency = new int[10];
+```
+
+### Correction
+
+The size of the array remains constant regardless of
+the number of digits in the input.
+
+Therefore:
+
+$$
+O(10) = O(1)
+$$
+
+### Learning
+
+- Fixed-size arrays require constant space.
+- Consider whether the array size depends on input size.
+- Constant memory usage can still involve multiple variables.
+
+---
+
+### Problem 08 — Frequency of All Digits
+
+[View Solution](../01-Mathematics/DigitFrequency.java)
+
+### Mistake 13 — Redundant zero check inside a do-while loop
+
+While implementing digit frequency counting, I added
+an explicit condition inside a do-while loop.
+
+```java
+if (n == 0 && d == 0) {
+    return 1;
+}
+```
+
+### Correction
+
+A do-while loop already processes the input at least once.
+
+```java
+do {
+    int digit = n % 10;
+
+    if (digit == d) {
+        count++;
+    }
+
+    n /= 10;
+
+} while (n > 0);
+```
+
+This automatically handles zero correctly.
+
+### Learning — Direct Addressing
+
+When values belong to a small, known range,
+they can be used directly as array indices.
+
+```java
+public static int[] countAllDigits(int n) {
+
+    int[] frequency = new int[10];
+
+    do {
+        int digit = n % 10;
+
+        frequency[digit]++;
+
+        n /= 10;
+
+    } while (n > 0);
+
+    return frequency;
+}
+```
+
+### Dry Run
+
+Input: 1223342
+
+| Extracted Digit | Operation | Frequency |
+|-----------------|-----------|-----------|
+| 2 | frequency[2]++ | 1 |
+| 4 | frequency[4]++ | 1 |
+| 3 | frequency[3]++ | 1 |
+| 3 | frequency[3]++ | 2 |
+| 2 | frequency[2]++ | 2 |
+| 2 | frequency[2]++ | 3 |
+| 1 | frequency[1]++ | 1 |
+
+Final frequency array:
+
+```text
+[0, 1, 3, 2, 1, 0, 0, 0, 0, 0]
+```
+
+### Why is this safe?
+
+- Every decimal digit belongs to the range 0 to 9.
+- An array of length 10 has valid indices from 0 to 9.
+- Every extracted digit is a valid index for non-negative inputs.
+
+### Frequency Array Patterns
+
+| Data | Array Size | Index Expression |
+|------|------------|------------------|
+| Decimal digits | 10 | digit |
+| Lowercase English letters | 26 | ch - 'a' |
+| Uppercase English letters | 26 | ch - 'A' |
+| ASCII characters | 128 | ch |
+| Integers from 0 to 100 | 101 | num |
+
+### Complexity
+
+| Operation | Complexity |
+|-----------|------------|
+| Building frequency array | O(log n) |
+| Updating frequency | O(1) |
+| Accessing frequency | O(1) |
+| Auxiliary space | O(1) |
+
+### Future Applications
+
+- Finding duplicates
+- Character frequency counting
+- Checking anagrams
+- Finding missing elements
+- Finding the most frequent element
+- Sliding window problems
+- Hashing
+
+---
+
+### Problem 09 — Reverse a Number
+
+[View Solution](../01-Mathematics/ReverseNumber.java)
+
+### Mistake 14 — Assuming Math.abs() alone handles negative numbers
+
+Initially, I suggested converting negative numbers
+to positive numbers using Math.abs() before reversal.
+
+### Problem
+
+- The original sign must be preserved.
+- Math.abs(Integer.MIN_VALUE) cannot produce a positive int.
+- An additional sign restoration step would be required.
+
+### Alternative Approach
+
+```java
+public static int reverseNumber(int n) {
+
+    int reversedNumber = 0;
+
+    while (n != 0) {
+
+        int digit = n % 10;
+
+        reversedNumber = reversedNumber * 10 + digit;
+
+        n /= 10;
+    }
+
+    return reversedNumber;
+}
+```
+
+This supports negative inputs when the reversed
+result fits within the integer range.
+
+### Dry Run — Positive Number
+
+Input: 12345
+
+| Input | Digit | Calculation | Reversed Number |
+|-------|-------|-------------|-----------------|
+| 12345 | 5 | 0 × 10 + 5 | 5 |
+| 1234 | 4 | 5 × 10 + 4 | 54 |
+| 123 | 3 | 54 × 10 + 3 | 543 |
+| 12 | 2 | 543 × 10 + 2 | 5432 |
+| 1 | 1 | 5432 × 10 + 1 | 54321 |
+
+### Dry Run — Negative Number
+
+Input: -1234
+
+| Input | Digit | Reversed Number |
+|-------|-------|-----------------|
+| -1234 | -4 | -4 |
+| -123 | -3 | -43 |
+| -12 | -2 | -432 |
+| -1 | -1 | -4321 |
+
+### Learning — Number Reconstruction
+
+```java
+reversedNumber = reversedNumber * 10 + digit;
+```
+
+- Multiplying by 10 shifts decimal digits to the left.
+- Adding a digit places it in the units position.
+- Trailing zeros disappear naturally during reversal.
+- Java integer division truncates towards zero.
+- A non-zero remainder follows the dividend's sign.
+- Using `n != 0` allows traversal of negative numbers.
+
+### Handling Trailing Zeros
+
+```text
+Input: 1200
+
+Step 1: 0 × 10 + 0 = 0
+Step 2: 0 × 10 + 0 = 0
+Step 3: 0 × 10 + 2 = 2
+Step 4: 2 × 10 + 1 = 21
+
+Output: 21
+```
+
+### Learning — Integer Overflow Analysis
+
+For inputs between 0 and 1,000,000,000:
+
+| Property | Value |
+|----------|------:|
+| Maximum possible reversed number | 999999999 |
+| Integer.MAX_VALUE | 2147483647 |
+
+Integer overflow cannot occur under these constraints.
+
+For unrestricted 32-bit integer inputs, the reversed
+number may exceed the integer range and requires
+explicit overflow handling.
+
+### Complexity
+
+| Type | Complexity |
+|------|------------|
+| Time | O(log n) for positive n |
+| Auxiliary Space | O(1) |
 
 ---
 
 ## 4. Recursion
 
-### Learning — Importance of a base case
+### Learning — Importance of a Base Case
 
 Every terminating recursive solution requires:
 
@@ -667,7 +1005,24 @@ public static int sumOfDigits(int n) {
 }
 ```
 
-### Learning — Choosing the correct base case
+### Understanding Stack Unwinding
+
+Input: 5832
+
+```mermaid
+flowchart TD
+    A["sumOfDigits(5832)"] -->|"2 +"| B["sumOfDigits(583)"]
+    B -->|"3 +"| C["sumOfDigits(58)"]
+    C -->|"8 +"| D["sumOfDigits(5)"]
+    D -->|"5 +"| E["sumOfDigits(0)"]
+    E --> F["Returns 0"]
+    F --> G["5 + 0 = 5"]
+    G --> H["8 + 5 = 13"]
+    H --> I["3 + 13 = 16"]
+    I --> J["2 + 16 = 18"]
+```
+
+### Learning — Choosing the Correct Base Case
 
 | Problem | Base Case | Return Value |
 |---------|-----------|--------------|
@@ -677,6 +1032,15 @@ public static int sumOfDigits(int n) {
 
 A base case should preserve the mathematical
 meaning of the operation.
+
+### Recursion Checklist
+
+- Identify the smallest valid input.
+- Define the base case.
+- Break the problem into smaller subproblems.
+- Ensure every call progresses towards termination.
+- Understand how return values are combined.
+- Analyze recursion depth and stack memory.
 
 ---
 
@@ -690,6 +1054,30 @@ return (n % 10) * productOfDigits(n / 10);
 
 Even if the first operand is zero, Java still
 evaluates the recursive method call.
+
+### Example
+
+```java
+public static int getNumber() {
+
+    System.out.println("Method executed");
+
+    return 100;
+}
+```
+
+```java
+int result = 0 * getNumber();
+
+System.out.println(result);
+```
+
+Output:
+
+```text
+Method executed
+0
+```
 
 ### Learning
 
@@ -741,6 +1129,7 @@ The product fits within the Java int range.
 - Calculate the maximum possible result.
 - Check intermediate calculations.
 - Choose the appropriate data type.
+- Justify overflow analysis mathematically.
 
 ---
 
@@ -802,6 +1191,19 @@ Java integer division truncates towards zero.
 
 The non-zero remainder follows the sign of the dividend.
 
+### Comparison
+
+| Expression | Result |
+|------------|-------:|
+| 17 / 5 | 3 |
+| -17 / 5 | -3 |
+| 17 / -5 | -3 |
+| -17 / -5 | 3 |
+| 17 % 5 | 2 |
+| -17 % 5 | -2 |
+| 17 % -5 | 2 |
+| -17 % -5 | -2 |
+
 ---
 
 ### Learning — Math.abs() Edge Case
@@ -827,12 +1229,12 @@ long number = Math.abs((long) n);
 
 ### Java Integer Limits
 
-| Data Type | Minimum | Maximum |
-|-----------|--------:|--------:|
-| byte | -128 | 127 |
-| short | -32768 | 32767 |
-| int | -2147483648 | 2147483647 |
-| long | -9223372036854775808 | 9223372036854775807 |
+| Data Type | Size | Minimum | Maximum |
+|-----------|------|--------:|--------:|
+| byte | 8 bits | -128 | 127 |
+| short | 16 bits | -32768 | 32767 |
+| int | 32 bits | -2147483648 | 2147483647 |
+| long | 64 bits | -9223372036854775808 | 9223372036854775807 |
 
 ---
 
@@ -851,6 +1253,10 @@ long number = Math.abs((long) n);
 | Check odd digit | `digit % 2 != 0` |
 | Check even using bitwise AND | `(digit & 1) == 0` |
 | Check odd using bitwise AND | `(digit & 1) == 1` |
+| Reverse number | `reverse = reverse * 10 + digit` |
+| Count frequency | `frequency[digit]++` |
+| Calculate digit sum | `sum += digit` |
+| Calculate digit product | `product *= digit` |
 
 ### Variable Initialization
 
@@ -859,10 +1265,78 @@ long number = Math.abs((long) n);
 | Sum | 0 |
 | Product | 1 |
 | Counter | 0 |
+| Reversed number | 0 |
 | Largest decimal digit | 0 |
 | Smallest decimal digit | 9 |
 | Maximum integer search | Integer.MIN_VALUE |
 | Minimum integer search | Integer.MAX_VALUE |
+| Frequency array | new int[10] |
+
+### Standard Digit Traversal Template
+
+```java
+while (n > 0) {
+
+    int digit = n % 10;
+
+    // Process the digit
+
+    n /= 10;
+}
+```
+
+### Digit Traversal Including Zero
+
+```java
+do {
+
+    int digit = n % 10;
+
+    // Process the digit
+
+    n /= 10;
+
+} while (n > 0);
+```
+
+### Signed Digit Traversal
+
+```java
+while (n != 0) {
+
+    int digit = n % 10;
+
+    // Process the signed digit
+
+    n /= 10;
+}
+```
+
+### Choosing the Right Loop
+
+| Requirement | Preferred Condition |
+|-------------|---------------------|
+| Process positive integers | while (n > 0) |
+| Process zero at least once | do-while |
+| Process positive and negative integers | while (n != 0) |
+
+### Complexity Summary
+
+| Problem | Time Complexity | Auxiliary Space |
+|---------|-----------------|-----------------|
+| Count Digits | O(log n) | O(1) |
+| Sum of Digits - Iterative | O(log n) | O(1) |
+| Sum of Digits - Recursive | O(log n) | O(log n) |
+| Product of Digits - Iterative | O(log n) | O(1) |
+| Product of Digits - Recursive | O(log n) | O(log n) |
+| Subtract Product and Sum | O(log n) | O(1) |
+| Count Even and Odd Digits | O(log n) | O(1) |
+| Largest and Smallest Digit | O(log n) | O(1) |
+| Frequency of a Digit | O(log n) | O(1) |
+| Frequency of All Digits | O(log n) | O(1) |
+| Reverse a Number | O(log n) | O(1) |
+
+The table describes worst-case complexity for positive n.
 
 ---
 
@@ -878,6 +1352,8 @@ long number = Math.abs((long) n);
 - Test multiple edge cases.
 - Document complexity separately for each approach.
 - Prefer readable code over unnecessary shortcuts.
+- Keep related approaches in the same Java file.
+- Separate problem-solving logic from test cases.
 
 ### Naming Improvements
 
@@ -889,6 +1365,57 @@ long number = Math.abs((long) n);
 | productOfDigits2 | productOfDigitsRecursive |
 | temp1 | largest |
 | temp2 | smallest |
+| rev | reversedNumber |
+| freq | frequency |
+
+### Standard Documentation Template
+
+```java
+/**
+ * Problem:
+ * Difficulty:
+ * Topic:
+ * Platform:
+ *
+ * Problem Statement:
+ *
+ * Approach:
+ *
+ * Edge Cases:
+ *
+ * Time Complexity:
+ * Space Complexity:
+ */
+```
+
+### Standard Java Structure
+
+```java
+public class ProblemName {
+
+    public static int solve(int n) {
+
+        // Implement the solution
+
+        throw new UnsupportedOperationException();
+    }
+
+    public static void main(String[] args) {
+
+        int[] testCases = {0, 1, 10, 100};
+
+        for (int n : testCases) {
+
+            System.out.println(
+                n + " -> " + solve(n)
+            );
+        }
+    }
+}
+```
+
+Replace the placeholder exception with the actual
+implementation before committing the solution.
 
 ---
 
@@ -896,29 +1423,114 @@ long number = Math.abs((long) n);
 
 Before submitting any solution, ask yourself:
 
+### Understanding the Problem
+
 - [ ] Have I understood the problem statement?
+- [ ] Have I identified the expected input and output?
 - [ ] Have I checked the input constraints?
-- [ ] Have I identified the edge cases?
-- [ ] Have I considered integer overflow?
+- [ ] Have I considered all important edge cases?
+
+### Choosing an Approach
+
+- [ ] Can I explain the brute-force approach?
+- [ ] Can I identify a more efficient approach?
+- [ ] Have I selected the appropriate data structure?
 - [ ] Have I initialized variables correctly?
+- [ ] Have I considered integer overflow?
+
+### Optimization
+
 - [ ] Can I reduce unnecessary operations?
 - [ ] Can I solve the problem in a single traversal?
 - [ ] Can I apply early termination?
-- [ ] Have I tested the solution with different inputs?
+- [ ] Can I reduce auxiliary memory usage?
+
+### Testing
+
+- [ ] Have I tested the minimum allowed input?
+- [ ] Have I tested the maximum allowed input?
+- [ ] Have I tested zero where applicable?
+- [ ] Have I tested negative numbers where applicable?
+- [ ] Have I tested repeated values?
+- [ ] Have I tested special cases?
+- [ ] Have I performed a manual dry run?
+
+### Complexity Analysis
+
 - [ ] Have I analyzed time complexity?
 - [ ] Have I analyzed auxiliary space complexity?
 - [ ] Have I considered recursive call stack memory?
-- [ ] Can I explain my approach in an interview?
+- [ ] Can I justify my complexity analysis?
+
+### Interview Preparation
+
+- [ ] Can I explain my approach in simple English?
+- [ ] Can I explain why my solution works?
+- [ ] Can I discuss alternative approaches?
+- [ ] Can I explain the trade-offs?
+- [ ] Can I answer follow-up questions?
+
+### GitHub Documentation
+
 - [ ] Have I documented the solution?
+- [ ] Have I used meaningful variable names?
+- [ ] Have I removed unnecessary comments?
+- [ ] Have I updated PROGRESS.md?
+- [ ] Have I documented new mistakes?
+- [ ] Have I written a meaningful commit message?
 
 ---
 
 ## 9. Key Takeaways
+
+### Problem-Solving Principles
 
 - Correctness comes before optimization.
 - Understand the constraints before selecting an approach.
 - Always consider edge cases.
 - Understand why an algorithm works.
 - Analyze the growth of time and space requirements.
-- Learn from mistakes and avoid repeating them.
+- Avoid unnecessary traversals.
+- Recognize opportunities for early termination.
+- Choose appropriate data types.
+- Understand the mathematical properties behind an algorithm.
 - Practice explaining solutions in simple language.
+
+### Personal Mistake Summary
+
+| # | Mistake | Correction |
+|---|---------|------------|
+| 01 | Assuming every single loop is O(n) | Analyze the update statement |
+| 02 | Incorrect loop initialization | Ensure progress towards termination |
+| 03 | Ignoring recursion stack memory | Include maximum recursion depth |
+| 04 | Redundant zero condition | Understand initial variable values |
+| 05 | Overlapping conditions | Combine conditions when possible |
+| 06 | Missing early termination | Identify guaranteed final results |
+| 07 | Missing min-max optimization | Use known input boundaries |
+| 08 | Misunderstanding short-circuit evaluation | Understand operator behavior |
+| 09 | Ignoring problem constraints | Analyze maximum possible values |
+| 10 | Assuming automatic integer promotion | Cast before multiplication |
+| 11 | Confusing edge cases and early termination | Understand their different purposes |
+| 12 | Incorrect fixed-array space analysis | Fixed-size arrays require O(1) space |
+| 13 | Redundant zero check in do-while | Understand loop execution order |
+| 14 | Using Math.abs() alone for reversal | Preserve the sign and consider overflow |
+
+---
+
+## Solution Index
+
+| # | Problem | Solution |
+|---|---------|----------|
+| 01 | Count Digits | [Java](../01-Mathematics/CountDigits.java) |
+| 02 | Sum of Digits | [Java](../01-Mathematics/SumOfDigits.java) |
+| 03 | Product of Digits | [Java](../01-Mathematics/ProductOfDigits.java) |
+| 04 | Subtract Product and Sum | [Java](../01-Mathematics/SubtractProductAndSum.java) |
+| 05 | Count Even and Odd Digits | [Java](../01-Mathematics/CountEvenOddDigits.java) |
+| 06 | Largest and Smallest Digit | [Java](../01-Mathematics/LargestSmallestDigit.java) |
+| 07 | Frequency of a Digit | [Java](../01-Mathematics/DigitFrequency.java) |
+| 08 | Frequency of All Digits | [Java](../01-Mathematics/DigitFrequency.java) |
+| 09 | Reverse a Number | [Java](../01-Mathematics/ReverseNumber.java) |
+
+---
+
+[Back to Repository](../README.md) | [View Progress](../PROGRESS.md)

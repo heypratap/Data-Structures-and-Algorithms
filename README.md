@@ -1,194 +1,139 @@
-# DSA Progress Tracker
+# Data Structures and Algorithms in Java
+
+![Java](https://img.shields.io/badge/Language-Java-orange)
+![DSA](https://img.shields.io/badge/Focus-DSA-blue)
+![Status](https://img.shields.io/badge/Status-In%20Progress-green)
+
+This repository documents my journey of learning Data Structures
+and Algorithms using Java, from fundamental concepts to advanced
+problem-solving techniques.
+
+It contains my implementations, coding practice solutions,
+complexity analysis and revision notes.
+
+## 🎯 Objectives
+
+- Develop strong problem-solving and analytical skills.
+- Understand the internal working of data structures.
+- Implement algorithms from scratch.
+- Explore brute-force and optimized approaches.
+- Improve time and space efficiency.
+- Prepare for software engineering interviews.
+
+## 📚 Learning Roadmap
+
+| # | Topic | Status |
+|---|-------|--------|
+| 00 | Foundations | ✅ Completed |
+| 01 | [Mathematics](./01-Mathematics/) | 🟡 In Progress |
+| 02 | Patterns | ⬜ Pending |
+| 03 | Recursion | ⬜ Pending |
+| 04 | Bit Manipulation | ⬜ Pending |
+| 05 | Arrays | ⬜ Pending |
+| 06 | Strings | ⬜ Pending |
+| 07 | Hashing | ⬜ Pending |
+| 08 | Searching | ⬜ Pending |
+| 09 | Sorting | ⬜ Pending |
+| 10 | Two Pointers | ⬜ Pending |
+| 11 | Sliding Window | ⬜ Pending |
+| 12 | Prefix Sum | ⬜ Pending |
+| 13 | Intervals | ⬜ Pending |
+| 14 | Linked List | ⬜ Pending |
+| 15 | Stack | ⬜ Pending |
+| 16 | Queue | ⬜ Pending |
+| 17 | Backtracking | ⬜ Pending |
+| 18 | Binary Trees | ⬜ Pending |
+| 19 | Binary Search Trees | ⬜ Pending |
+| 20 | Heap & Priority Queue | ⬜ Pending |
+| 21 | Greedy Algorithms | ⬜ Pending |
+| 22 | Graphs | ⬜ Pending |
+| 23 | Dynamic Programming | ⬜ Pending |
+| 24 | Trie | ⬜ Pending |
+| 25 | Advanced DSA | ⬜ Pending |
+
+## 🧠 Problem-Solving Approach
+
+For every problem, I aim to follow these steps.
+
+1. Understand the problem and constraints.
+2. Identify edge cases.
+3. Develop a brute-force solution.
+4. Analyze time and space complexity.
+5. Explore possible optimizations.
+6. Implement the solution in Java.
+7. Test with different inputs.
+8. Document important observations.
+
+## 📁 Solution Structure
+
+Each solution aims to include:
+
+- Problem statement
+- Problem source and link
+- Difficulty level
+- Approach and intuition
+- Java implementation
+- Time complexity
+- Space complexity
+- Test cases
+
+## 🛠️ Tools and Technologies
 
 - Language: Java
-- Started: 14 December 2026
-- Target: 450 Problems
-- Goal: SDE-1 Interview Preparation
-- Current Topic: Mathematics
+- Editor: Visual Studio Code
+- Version Control: Git & GitHub
 
-## 1. Overall Statistics
+## 💻 Practice Platforms
 
-| Difficulty | Target | Solved |
-|------------|--------|--------|
-| Easy       | 150    | 8      |
-| Medium     | 220    | 0      |
-| Hard       | 80     | 0      |
-| Total      | 450    | 8      |
+- [LeetCode](https://leetcode.com/)
+- [GeeksforGeeks](https://www.geeksforgeeks.org/)
+- [HackerRank](https://www.hackerrank.com/)
+- [Codeforces](https://codeforces.com/)
 
-## 2. Topic-wise Progress
+## 🚀 How to Run
 
-| Topic | Solved | Status |
-|-------|--------|--------|
-| Time & Space Complexity | — | ✅ Completed |
-| Mathematics | 8 | 🟡 In Progress |
-| Patterns | 0 | ⬜ Pending |
-| Recursion | 0 | ⬜ Pending |
-| Bit Manipulation | 0 | ⬜ Pending |
-| Arrays | 0 | ⬜ Pending |
-| Strings | 0 | ⬜ Pending |
-| Hashing | 0 | ⬜ Pending |
-| Searching | 0 | ⬜ Pending |
-| Sorting | 0 | ⬜ Pending |
-| Two Pointers | 0 | ⬜ Pending |
-| Sliding Window | 0 | ⬜ Pending |
-| Prefix Sum | 0 | ⬜ Pending |
-| Intervals | 0 | ⬜ Pending |
-| Linked List | 0 | ⬜ Pending |
-| Stack | 0 | ⬜ Pending |
-| Queue | 0 | ⬜ Pending |
-| Backtracking | 0 | ⬜ Pending |
-| Binary Trees | 0 | ⬜ Pending |
-| Binary Search Trees | 0 | ⬜ Pending |
-| Heap | 0 | ⬜ Pending |
-| Greedy | 0 | ⬜ Pending |
-| Graphs | 0 | ⬜ Pending |
-| Dynamic Programming | 0 | ⬜ Pending |
-| Trie | 0 | ⬜ Pending |
-| Advanced DSA | 0 | ⬜ Pending |
+Clone the repository.
 
-## 3. Daily Learning Log
+```bash
+git clone https://github.com/heypratap/dsa-in-java.git
+```
 
-### December 2026
+Navigate to a topic folder.
 
-| Date | Topic | What I Learned |
-|------|-------|----------------|
-| 14 Dec | Foundations | Time and Space Complexity |
-| 17 Dec | Mathematics | Digit extraction, removal and manipulation |
-| 18 Dec | Mathematics | Counting digits using while and do-while loops |
-| 18 Dec | Mathematics | Sum of digits using iteration and recursion |
-| 18 Dec | Recursion | Base cases, recursive calls and stack unwinding |
-| 20 Dec | Mathematics | Product of digits and multiplicative identity |
-| 20 Dec | Optimization | Early termination and single traversal |
-| 20 Dec | Mathematics | Solved LeetCode 1281 using loop fusion |
-| 20 Dec | Mathematics | Counting even and odd digits |
-| 20 Dec | Bit Manipulation | Checking parity using bitwise AND |
-| 21 Dec | Mathematics | Finding largest and smallest digits |
-| 21 Dec | Optimization | Minimum and maximum initialization using constraints |
-| 21 Dec | Mathematics | Counting the frequency of a given digit |
-| 21 Dec | Arrays | Introduction to frequency arrays and direct indexing |
-| 21 Dec | Space Complexity | Understanding fixed-size arrays and constant space |
-| 21 Dec | Mathematics | Counting all digit frequencies in a single traversal |
-| 21 Dec | Arrays | Direct addressing and constant-time frequency lookup |
+```bash
+cd dsa-in-java/01-Mathematics
+```
 
-## 4. Problem Solving Tracker
+Compile the Java file.
 
-| # | Date | Problem | Difficulty | Approach | Status |
-|---|------|---------|------------|----------|--------|
-| 01 | 18 Dec 2026 | [Count Digits](./01-Mathematics/CountDigits.java) | Easy | While and Do-While | 🟢 |
-| 02 | 18 Dec 2026 | [Sum of Digits](./01-Mathematics/SumOfDigits.java) | Easy | Iteration and Recursion | 🟢 |
-| 03 | 20 Dec 2026 | [Product of Digits](./01-Mathematics/ProductOfDigits.java) | Easy | Iteration and Recursion | 🟢 |
-| 04 | 20 Dec 2026 | [Subtract Product and Sum (LC 1281)](./01-Mathematics/SubtractProductAndSum.java) | Easy | Single Traversal | 🟢 |
-| 05 | 20 Dec 2026 | [Count Even and Odd Digits](./01-Mathematics/CountEvenOddDigits.java) | Easy | Digit Extraction and Parity Check | 🟢 |
-| 06 | 21 Dec 2026 | [Largest and Smallest Digit](./01-Mathematics/LargestSmallestDigit.java) | Easy | Minimum and Maximum Tracking | 🟢 |
-| 07 | 21 Dec 2026 | [Frequency of a Digit](./01-Mathematics/DigitFrequency.java) | Easy | Digit Extraction and Counting | 🟢 |
-| 08 | 21 Dec 2026 | [Frequency of All Digits](./01-Mathematics/DigitFrequency.java) | Easy | Frequency Array and Direct Addressing | 🟠 |
+```bash
+javac CountDigits.java
+```
 
-### Status Guide
+Run the program.
 
-- 🟢 Solved independently
-- 🟠 Solved with hints
-- 🔴 Needed solution
-- 🟡 In progress
+```bash
+java CountDigits
+```
 
-## 5. Mistakes and Learnings
+## 📈 Progress Tracker
 
-### Time Complexity
+I maintain a separate progress tracker to record solved problems,
+daily learning, mistakes and revision schedules.
 
-- Always check loop initialization, condition and update.
-- A single loop can have logarithmic complexity.
-- An infinite loop does not necessarily consume increasing memory.
-- Repeatedly dividing a positive number by 10 results in O(log n) time complexity.
-- Early termination can improve performance without changing worst-case complexity.
-- Multiple operations can be combined into a single traversal.
+[View My Progress](./PROGRESS.md)
 
-### Space Complexity
+## 📝 Learning Notes
 
-- Always consider recursive call stack memory.
-- Fixed-size arrays require O(1) space.
-- An array of length n requires O(n) space.
-- Iterative digit traversal requires O(1) auxiliary space.
-- Recursive digit traversal requires O(log n) auxiliary space.
-- O(10), O(26) and O(256) simplify to O(1).
-- Space complexity depends on memory growth relative to input size.
+- [Mistakes and Learnings](./Notes/Mistakes.md)
 
-### Mathematics
+## 👨‍💻 Author
 
-- `n % 10` extracts the last digit.
-- `n / 10` removes the last digit.
-- `n * 10 + digit` appends a digit.
-- Remember to handle zero as an edge case.
-- Zero is an even number.
-- Zero is considered a single-digit number.
-- Initialize the sum with 0 (additive identity).
-- Initialize the product with 1 (multiplicative identity).
-- A do-while loop executes at least once.
-- The number of digits in a positive integer is floor(log10(n)) + 1.
-- Initialize minimum and maximum values according to input constraints.
-- Decimal digits always lie between 0 and 9.
-- Finding both 0 and 9 allows early termination in digit min-max problems.
-- Counting occurrences generally requires processing every digit.
-- Searching for existence allows termination after the first match.
+**Pratap Yadav**
 
-### Frequency Arrays
+- [GitHub](https://github.com/heypratap)
+- [LeetCode](https://leetcode.com/u/heypratap)
+- [LinkedIn](https://www.linkedin.com/in/heypratap)
+- [X/Twitter](https://x.com/heypruhtap)
 
-- Use values as indices when the value range is small and known.
-- A frequency array of size 10 can store all decimal digit frequencies.
-- Java initializes integer array elements to zero.
-- `frequency[digit]++` increments the occurrence count of a digit.
-- Frequency lookup using an array index takes O(1) time.
-- Direct addressing uses values as array indices.
-- Verify that every possible value is a valid array index.
-- A single traversal can calculate the frequency of every digit.
-
-### Recursion
-
-- Every recursive solution requires a terminating base case.
-- Each recursive call must progress towards the base case.
-- Missing termination can cause StackOverflowError.
-- Understand how stack unwinding produces the final result.
-- Choose the base case according to the mathematical operation.
-
-### Bit Manipulation
-
-- `(n & 1) == 0` checks whether a number is even.
-- `(n & 1) == 1` checks whether a number is odd.
-- The least significant bit determines integer parity.
-
-### Java Specific Learnings
-
-- Integer division truncates towards zero.
-- A non-zero remainder follows the sign of the dividend.
-- Multiplication does not support short-circuit evaluation.
-- `Math.abs(Integer.MIN_VALUE)` returns Integer.MIN_VALUE.
-- Convert an operand to long before multiplication to prevent int overflow.
-- Always analyze constraints before choosing a data type.
-
-### Problem-Solving Improvements
-
-- Avoid redundant conditions.
-- Use descriptive variable and method names.
-- Consider edge cases before implementation.
-- Analyze both time and space complexity.
-- Explore alternative approaches.
-- Apply early termination whenever the final result is guaranteed.
-- Document the approach and reasoning behind each solution.
-- Distinguish between edge case handling and early termination.
-- Avoid explicit zero checks when a do-while loop already handles them.
-- Document every approach separately.
-
-## 6. Milestones
-
-- [ ] Solve 10 problems
-- [ ] Solve 25 problems
-- [ ] Solve 50 problems
-- [ ] Solve 100 problems
-- [ ] Solve 150 problems
-- [ ] Solve 200 problems
-- [ ] Solve 250 problems
-- [ ] Solve 300 problems
-- [ ] Solve 350 problems
-- [ ] Solve 400 problems
-- [ ] Solve 450 problems
-- [ ] Participate in first coding contest
-- [ ] Complete first mock interview
-- [ ] Complete full DSA revision
+---
