@@ -10,17 +10,17 @@
 
 | Difficulty | Target | Solved |
 |------------|--------|--------|
-| Easy       | 150    | 9      |
+| Easy       | 150    | 10     |
 | Medium     | 220    | 0      |
 | Hard       | 80     | 0      |
-| Total      | 450    | 9      |
+| Total      | 450    | 10     |
 
 ## 2. Topic-wise Progress
 
 | Topic | Solved | Status |
 |-------|--------|--------|
 | Time & Space Complexity | — | ✅ Completed |
-| Mathematics | 9 | 🟡 In Progress |
+| Mathematics | 10 | 🟡 In Progress |
 | Patterns | 0 | ⬜ Pending |
 | Recursion | 0 | ⬜ Pending |
 | Bit Manipulation | 0 | ⬜ Pending |
@@ -73,6 +73,10 @@
 | 22 Dec | Mathematics | Number reconstruction and handling trailing zeros |
 | 22 Dec | Java | Understanding signed remainder and negative number reversal |
 | 22 Dec | Data Types | Analyzing integer overflow using problem constraints |
+| 24 Dec | Mathematics | Solved LeetCode 9 using full number reversal |
+| 24 Dec | Optimization | Understanding half reversal for palindrome checking |
+| 24 Dec | Mathematics | Handling odd and even digit counts |
+| 24 Dec | Java | Preventing integer overflow during number reversal |
 
 ## 4. Problem Solving Tracker
 
@@ -87,6 +91,7 @@
 | 07 | 21 Dec 2026 | [Frequency of a Digit](./01-Mathematics/DigitFrequency.java) | Easy | Digit Extraction and Counting | 🟢 |
 | 08 | 21 Dec 2026 | [Frequency of All Digits](./01-Mathematics/DigitFrequency.java) | Easy | Frequency Array and Direct Addressing | 🟠 |
 | 09 | 22 Dec 2026 | [Reverse a Number](./01-Mathematics/ReverseNumber.java) | Easy | Digit Extraction and Number Reconstruction | 🟢 |
+| 10 | 24 Dec 2026 | [Palindrome Number (LC 9)](./01-Mathematics/PalindromeNumber.java) | Easy | Full Reversal | 🟢 |
 
 ### Status Guide
 
@@ -105,6 +110,7 @@
 - Repeatedly dividing a positive number by 10 results in O(log n) time complexity.
 - Early termination can improve performance without changing worst-case complexity.
 - Multiple operations can be combined into a single traversal.
+- Reducing iterations by a constant factor does not change asymptotic complexity.
 
 ### Space Complexity
 
@@ -138,6 +144,17 @@
 - Trailing zeros become leading zeros after reversal.
 - Leading zeros do not affect an integer's numerical value.
 - Check the maximum possible reversed value for integer overflow.
+
+### Palindrome Numbers
+
+- Preserve the original number before performing full reversal.
+- Negative integers cannot be palindromes under the standard definition.
+- Positive integers ending in zero cannot be palindromes.
+- Zero is a palindrome.
+- Every non-negative single-digit integer is a palindrome.
+- Half reversal avoids integer overflow for 32-bit inputs.
+- Ignore the middle digit when comparing odd-length palindromes.
+- Full and half reversal have O(log n) time complexity.
 
 ### Frequency Arrays
 
@@ -175,6 +192,8 @@
 - `while (n != 0)` supports digit traversal for positive and negative integers.
 - Negative numbers can be reversed directly using Java's remainder behavior.
 - Applying Math.abs() removes the original sign.
+- Reversing an int can produce a value exceeding Integer.MAX_VALUE.
+- Using long prevents overflow when reversing a 32-bit integer.
 
 ### Problem-Solving Improvements
 
@@ -189,10 +208,12 @@
 - Avoid explicit zero checks when a do-while loop already handles them.
 - Document every approach separately.
 - Justify overflow analysis mathematically using problem constraints.
+- Recheck constraints whenever moving to a new problem.
+- Explore whether processing only part of the input is sufficient.
 
 ## 6. Milestones
 
-- [ ] Solve 10 problems
+- [x] Solve 10 problems
 - [ ] Solve 25 problems
 - [ ] Solve 50 problems
 - [ ] Solve 100 problems

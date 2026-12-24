@@ -962,6 +962,159 @@ explicit overflow handling.
 
 ---
 
+### Problem 10 — Palindrome Number
+
+[View Solution](../01-Mathematics/PalindromeNumber.java)
+
+[LeetCode 9](https://leetcode.com/problems/palindrome-number/)
+
+### Mistake 15 — Assuming positive numbers ending in zero can be palindromes
+
+Initially, I assumed that a positive integer ending
+in zero could be a palindrome.
+
+### Correction
+
+A positive integer ending in zero would need to
+start with zero to be a palindrome.
+
+Leading zeros have no effect on an integer's value.
+
+| Input | Reversed | Palindrome |
+|-------|----------|------------|
+| 10 | 1 | False |
+| 120 | 21 | False |
+| 1000 | 1 | False |
+| 0 | 0 | True |
+
+### Early Termination
+
+```java
+if (x < 0 || (x % 10 == 0 && x != 0)) {
+    return false;
+}
+```
+
+---
+
+### Mistake 16 — Assuming integer reversal cannot overflow
+
+The previous reverse-number problem had a maximum
+input of 1,000,000,000.
+
+This problem accepts the complete signed 32-bit
+integer range.
+
+### Example
+
+```text
+Input: 2147483647
+
+Mathematical Reverse: 7463847412
+
+Integer.MAX_VALUE: 2147483647
+```
+
+The reversed value exceeds the maximum integer limit.
+
+### Correction
+
+```java
+long reversedNum = 0;
+```
+
+### Learning
+
+- Always recheck problem constraints.
+- Intermediate calculations can overflow.
+- Never assume that a reversed integer fits within
+  the original data type.
+
+---
+
+### Mistake 17 — Assuming complete reversal is necessary
+
+Initially, I assumed that detecting a palindrome
+requires reversing the complete number.
+
+### Optimized Approach
+
+Reverse approximately half of the digits and compare
+them with the remaining portion.
+
+```java
+public static boolean isPalindromeOptimized(int x) {
+
+    if (x < 0 || (x % 10 == 0 && x != 0)) {
+        return false;
+    }
+
+    int reversedHalf = 0;
+
+    while (x > reversedHalf) {
+
+        int digit = x % 10;
+
+        reversedHalf = reversedHalf * 10 + digit;
+
+        x /= 10;
+    }
+
+    return x == reversedHalf ||
+           x == reversedHalf / 10;
+}
+```
+
+### Even-Length Palindrome
+
+Input: 1221
+
+| Iteration | Remaining Number | Reversed Half |
+|-----------|------------------|---------------|
+| Initial | 1221 | 0 |
+| 1 | 122 | 1 |
+| 2 | 12 | 12 |
+
+```java
+x == reversedHalf
+```
+
+Result: true
+
+### Odd-Length Palindrome
+
+Input: 12321
+
+| Iteration | Remaining Number | Reversed Half |
+|-----------|------------------|---------------|
+| Initial | 12321 | 0 |
+| 1 | 1232 | 1 |
+| 2 | 123 | 12 |
+| 3 | 12 | 123 |
+
+```java
+x == reversedHalf / 10
+```
+
+Result: true
+
+The middle digit can be ignored.
+
+### Complexity Comparison
+
+| Approach | Time | Space |
+|----------|------|-------|
+| Full Reversal | O(log n) | O(1) |
+| Half Reversal | O(log n) | O(1) |
+
+### Learning
+
+- Full traversal is not always necessary.
+- Mathematical properties can simplify algorithms.
+- Half reversal avoids integer overflow.
+- Reducing iterations by a constant factor does
+  not change asymptotic complexity.
+  
 ## 4. Recursion
 
 ### Learning — Importance of a Base Case
