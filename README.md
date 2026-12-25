@@ -1,15 +1,47 @@
+<div align="center">
+
 # Data Structures and Algorithms in Java
 
-![Java](https://img.shields.io/badge/Language-Java-orange)
-![DSA](https://img.shields.io/badge/Focus-DSA-blue)
-![Status](https://img.shields.io/badge/Status-In%20Progress-green)
+### 450 Problems • One Journey • Learning in Public
 
-This repository documents my journey of learning Data Structures
-and Algorithms using Java, from fundamental concepts to advanced
-problem-solving techniques.
+![Java](https://img.shields.io/badge/Language-Java-orange?style=for-the-badge)
+![DSA](https://img.shields.io/badge/Focus-DSA-blue?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-In_Progress-green?style=for-the-badge)
+![Progress](https://img.shields.io/badge/Solved-10%2F450-brightgreen?style=for-the-badge)
 
-It contains my implementations, coding practice solutions,
-complexity analysis and revision notes.
+![GitHub stars](https://img.shields.io/github/stars/heypratap/Data-Structures-and-Algorithms?style=flat-square)
+![GitHub forks](https://img.shields.io/github/forks/heypratap/Data-Structures-and-Algorithms?style=flat-square)
+![GitHub last commit](https://img.shields.io/github/last-commit/heypratap/Data-Structures-and-Algorithms?style=flat-square)
+![GitHub repo size](https://img.shields.io/github/repo-size/heypratap/Data-Structures-and-Algorithms?style=flat-square)
+
+[Progress Tracker](./PROGRESS.md) • [Mistakes & Learnings](./Notes/Mistakes.md) • [Solutions](./01-Mathematics/)
+
+</div>
+
+---
+
+## 📖 About This Repository
+
+Hi, I'm Pratap, a developer learning Data Structures and
+Algorithms using Java and preparing for software engineering
+interviews.
+
+I started this repository to document my entire DSA journey,
+from fundamental concepts to advanced problem-solving techniques.
+
+Here, I share the problems I solve, the approaches I explore,
+the mistakes I make and the lessons I learn along the way.
+
+My goal is to solve 450 problems while developing a strong
+understanding of algorithms, data structures and problem-solving.
+
+I'm building this repository in public so that other students
+and developers can learn alongside me.
+
+> Every problem I solve teaches me something.
+> Every mistake I document gives me something to improve.
+
+---
 
 ## 🎯 Objectives
 
@@ -18,53 +50,301 @@ complexity analysis and revision notes.
 - Implement algorithms from scratch.
 - Explore brute-force and optimized approaches.
 - Improve time and space efficiency.
-- Prepare for software engineering interviews.
+- Identify common problem-solving patterns.
+- Document mistakes and learn from them.
+- Become comfortable explaining solutions during interviews.
+- Prepare for SDE-1 and software engineering interviews.
+
+---
+
+## 📊 Current Progress
+
+| Metric | Progress |
+|--------|----------|
+| Started | 14 December 2026 |
+| Target | 450 Problems |
+| Problems Solved | 10 |
+| Remaining Problems | 440 |
+| Solved Independently | 9 |
+| Solved with Hints | 1 |
+| Mistakes Documented | 17 |
+| LeetCode Problems Practiced | 2 |
+| Current Topic | Mathematics |
+| Next Milestone | 25 Problems |
+| Overall Progress | 2.22% |
+
+### Difficulty Breakdown
+
+| Difficulty | Target | Solved | Remaining |
+|------------|-------:|-------:|----------:|
+| 🟢 Easy | 150 | 10 | 140 |
+| 🟡 Medium | 220 | 0 | 220 |
+| 🔴 Hard | 80 | 0 | 80 |
+| **Total** | **450** | **10** | **440** |
+
+[View Complete Progress Tracker →](./PROGRESS.md)
+
+---
 
 ## 📚 Learning Roadmap
 
-| # | Topic | Status |
-|---|-------|--------|
-| 00 | Foundations | ✅ Completed |
-| 01 | [Mathematics](./01-Mathematics/) | 🟡 In Progress |
-| 02 | Patterns | ⬜ Pending |
-| 03 | Recursion | ⬜ Pending |
-| 04 | Bit Manipulation | ⬜ Pending |
-| 05 | Arrays | ⬜ Pending |
-| 06 | Strings | ⬜ Pending |
-| 07 | Hashing | ⬜ Pending |
-| 08 | Searching | ⬜ Pending |
-| 09 | Sorting | ⬜ Pending |
-| 10 | Two Pointers | ⬜ Pending |
-| 11 | Sliding Window | ⬜ Pending |
-| 12 | Prefix Sum | ⬜ Pending |
-| 13 | Intervals | ⬜ Pending |
-| 14 | Linked List | ⬜ Pending |
-| 15 | Stack | ⬜ Pending |
-| 16 | Queue | ⬜ Pending |
-| 17 | Backtracking | ⬜ Pending |
-| 18 | Binary Trees | ⬜ Pending |
-| 19 | Binary Search Trees | ⬜ Pending |
-| 20 | Heap & Priority Queue | ⬜ Pending |
-| 21 | Greedy Algorithms | ⬜ Pending |
-| 22 | Graphs | ⬜ Pending |
-| 23 | Dynamic Programming | ⬜ Pending |
-| 24 | Trie | ⬜ Pending |
-| 25 | Advanced DSA | ⬜ Pending |
+| # | Topic | Solved | Status |
+|---|-------|-------:|--------|
+| 00 | Foundations | — | ✅ Completed |
+| 01 | [Mathematics](./01-Mathematics/) | 10 | 🟡 In Progress |
+| 02 | Patterns | 0 | ⬜ Pending |
+| 03 | Recursion | 0 | ⬜ Pending |
+| 04 | Bit Manipulation | 0 | ⬜ Pending |
+| 05 | Arrays | 0 | ⬜ Pending |
+| 06 | Strings | 0 | ⬜ Pending |
+| 07 | Hashing | 0 | ⬜ Pending |
+| 08 | Searching | 0 | ⬜ Pending |
+| 09 | Sorting | 0 | ⬜ Pending |
+| 10 | Two Pointers | 0 | ⬜ Pending |
+| 11 | Sliding Window | 0 | ⬜ Pending |
+| 12 | Prefix Sum | 0 | ⬜ Pending |
+| 13 | Intervals | 0 | ⬜ Pending |
+| 14 | Linked List | 0 | ⬜ Pending |
+| 15 | Stack | 0 | ⬜ Pending |
+| 16 | Queue | 0 | ⬜ Pending |
+| 17 | Backtracking | 0 | ⬜ Pending |
+| 18 | Binary Trees | 0 | ⬜ Pending |
+| 19 | Binary Search Trees | 0 | ⬜ Pending |
+| 20 | Heap & Priority Queue | 0 | ⬜ Pending |
+| 21 | Greedy Algorithms | 0 | ⬜ Pending |
+| 22 | Graphs | 0 | ⬜ Pending |
+| 23 | Dynamic Programming | 0 | ⬜ Pending |
+| 24 | Trie | 0 | ⬜ Pending |
+| 25 | Advanced DSA | 0 | ⬜ Pending |
+
+---
+
+## ✅ Solved Problems
+
+### 01. Mathematics and Digit Manipulation
+
+| # | Problem | Difficulty | Approach | Solution |
+|---|---------|------------|----------|----------|
+| 01 | Count Digits | 🟢 Easy | While and Do-While | [Java](./01-Mathematics/CountDigits.java) |
+| 02 | Sum of Digits | 🟢 Easy | Iteration and Recursion | [Java](./01-Mathematics/SumOfDigits.java) |
+| 03 | Product of Digits | 🟢 Easy | Iteration and Recursion | [Java](./01-Mathematics/ProductOfDigits.java) |
+| 04 | [Subtract Product and Sum — LC 1281](https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer/) | 🟢 Easy | Single Traversal | [Java](./01-Mathematics/SubtractProductAndSum.java) |
+| 05 | Count Even and Odd Digits | 🟢 Easy | Digit Extraction | [Java](./01-Mathematics/CountEvenOddDigits.java) |
+| 06 | Largest and Smallest Digit | 🟢 Easy | Min-Max Tracking | [Java](./01-Mathematics/LargestSmallestDigit.java) |
+| 07 | Frequency of a Digit | 🟢 Easy | Frequency Counting | [Java](./01-Mathematics/DigitFrequency.java) |
+| 08 | Frequency of All Digits | 🟢 Easy | Frequency Array | [Java](./01-Mathematics/DigitFrequency.java) |
+| 09 | Reverse a Number | 🟢 Easy | Number Reconstruction | [Java](./01-Mathematics/ReverseNumber.java) |
+| 10 | [Palindrome Number — LC 9](https://leetcode.com/problems/palindrome-number/) | 🟢 Easy | Full and Half Reversal | [Java](./01-Mathematics/PalindromeNumber.java) |
+
+---
 
 ## 🧠 Problem-Solving Approach
 
 For every problem, I aim to follow these steps.
 
 1. Understand the problem and constraints.
-2. Identify edge cases.
+2. Identify possible edge cases.
 3. Develop a brute-force solution.
 4. Analyze time and space complexity.
 5. Explore possible optimizations.
 6. Implement the solution in Java.
-7. Test with different inputs.
-8. Document important observations.
+7. Perform a dry run.
+8. Test with different inputs.
+9. Document mistakes and important observations.
+10. Practice explaining the solution in an interview.
 
-## 📁 Solution Structure
+### My Problem-Solving Workflow
+
+```mermaid
+flowchart TD
+    A["Understand the Problem"] --> B["Analyze Constraints"]
+    B --> C["Identify Edge Cases"]
+    C --> D["Develop Initial Approach"]
+    D --> E["Analyze Complexity"]
+    E --> F{"Can it be optimized?"}
+    F -->|Yes| G["Explore Better Approaches"]
+    G --> E
+    F -->|No| H["Implement in Java"]
+    H --> I["Test and Dry Run"]
+    I --> J{"All Tests Passed?"}
+    J -->|No| K["Identify and Fix Mistakes"]
+    K --> H
+    J -->|Yes| L["Document Solution and Learnings"]
+```
+
+---
+
+## 💡 Concepts Learned So Far
+
+### Foundations
+
+- [x] Time Complexity
+- [x] Space Complexity
+- [x] Loop Analysis
+- [x] Logarithmic Complexity
+- [x] Nested Loop Analysis
+- [x] Understanding Problem Constraints
+
+### Mathematics
+
+- [x] Digit Extraction
+- [x] Digit Removal
+- [x] Digit Manipulation
+- [x] Counting Digits
+- [x] Sum and Product of Digits
+- [x] Even and Odd Digits
+- [x] Minimum and Maximum Tracking
+- [x] Frequency Counting
+- [x] Frequency Arrays
+- [x] Number Reconstruction
+- [x] Palindrome Numbers
+- [ ] Armstrong Numbers
+- [ ] Reverse Integer with Overflow Handling
+- [ ] Divisors of a Number
+- [ ] Prime Numbers
+- [ ] Sieve of Eratosthenes
+- [ ] GCD and Euclidean Algorithm
+- [ ] LCM
+- [ ] Prime Factorization
+- [ ] Modular Arithmetic
+
+### Additional Concepts Explored
+
+- Recursive call stack
+- Stack unwinding
+- Early termination
+- Loop fusion
+- Direct addressing
+- Bitwise AND for parity checking
+- Integer overflow and underflow
+- Java integer division and remainder
+- Mathematical identity elements
+- Half reversal optimization
+
+---
+
+## 📝 Mistakes and Learnings
+
+One of the most important parts of this repository is my
+[Mistakes and Learnings](./Notes/Mistakes.md) file.
+
+Whenever I make a mistake, misunderstand a concept or
+discover a better approach, I document it along with
+its correction and reasoning.
+
+So far, I have documented **17 mistakes across 10 problems.**
+
+### Some Important Lessons
+
+| Mistake | What I Learned |
+|---------|----------------|
+| Assuming every loop runs N times | Analyze the update statement |
+| Ignoring recursive stack memory | Include maximum recursion depth |
+| Incorrect variable initialization | Understand mathematical identities |
+| Missing early termination | Identify guaranteed final results |
+| Ignoring problem constraints | Analyze maximum possible values |
+| Incorrect array space analysis | Fixed-size arrays require O(1) space |
+| Assuming automatic integer promotion | Cast before multiplication |
+| Ignoring integer overflow | Consider intermediate calculations |
+| Incorrect negative number handling | Understand signed remainder behavior |
+| Reversing the complete palindrome | Explore half reversal optimization |
+
+Each documented mistake includes relevant code examples,
+corrections, explanations and important observations.
+
+[Explore All 17 Mistakes and Learnings →](./Notes/Mistakes.md)
+
+---
+
+## 🔍 Featured Learning
+
+### Can we check a palindrome without reversing the entire number?
+
+While solving LeetCode 9, I initially reversed the complete
+number and compared it with the original.
+
+Later, I learned that reversing approximately half of
+the digits is sufficient.
+
+Consider the number `12321`.
+
+| Iteration | Remaining Number | Reversed Half |
+|-----------|-----------------:|--------------:|
+| Initial | 12321 | 0 |
+| 1 | 1232 | 1 |
+| 2 | 123 | 12 |
+| 3 | 12 | 123 |
+
+For an odd-length palindrome, the middle digit
+can be ignored during comparison.
+
+```java
+public static boolean isPalindrome(int x) {
+
+    if (x < 0 || (x % 10 == 0 && x != 0)) {
+        return false;
+    }
+
+    int reversedHalf = 0;
+
+    while (x > reversedHalf) {
+
+        reversedHalf = reversedHalf * 10 + x % 10;
+
+        x /= 10;
+    }
+
+    return x == reversedHalf ||
+           x == reversedHalf / 10;
+}
+```
+
+### Approach Comparison
+
+| Property | Full Reversal | Half Reversal |
+|----------|---------------|---------------|
+| Time Complexity | O(log n) | O(log n) |
+| Auxiliary Space | O(1) | O(1) |
+| Preserve Original Number | Required | Unnecessary |
+| Overflow Risk with int | Yes | No |
+| Iterations for 12321 | 5 | 3 |
+
+This problem taught me how mathematical observations
+can simplify an algorithm and prevent integer overflow.
+
+[View Complete Solution →](./01-Mathematics/PalindromeNumber.java)
+
+---
+
+## 📁 Repository Structure
+
+```text
+Data-Structures-and-Algorithms/
+│
+├── 01-Mathematics/
+│   ├── CountDigits.java
+│   ├── SumOfDigits.java
+│   ├── ProductOfDigits.java
+│   ├── SubtractProductAndSum.java
+│   ├── CountEvenOddDigits.java
+│   ├── LargestSmallestDigit.java
+│   ├── DigitFrequency.java
+│   ├── ReverseNumber.java
+│   └── PalindromeNumber.java
+│
+├── Notes/
+│   └── Mistakes.md
+│
+├── .gitignore
+├── PROGRESS.md
+└── README.md
+```
+
+New folders will be added as I progress through each topic.
+
+---
+
+## 📄 Solution Structure
 
 Each solution aims to include:
 
@@ -73,15 +353,69 @@ Each solution aims to include:
 - Difficulty level
 - Approach and intuition
 - Java implementation
+- Alternative approaches
 - Time complexity
 - Space complexity
+- Edge cases
 - Test cases
 
+### Documentation Template
+
+```java
+/**
+ * Problem:
+ * Platform:
+ * Difficulty:
+ * Topic:
+ *
+ * Problem Statement:
+ *
+ * Approach:
+ *
+ * Edge Cases:
+ *
+ * Time Complexity:
+ * Space Complexity:
+ */
+```
+
+---
+
+## 🏆 Milestones
+
+| Milestone | Status | Completion Date |
+|-----------|--------|-----------------|
+| Solve 10 Problems | ✅ Completed | 24 December 2026 |
+| Solve 25 Problems | 🟡 In Progress | — |
+| Solve 50 Problems | ⬜ Pending | — |
+| Solve 100 Problems | ⬜ Pending | — |
+| Solve 150 Problems | ⬜ Pending | — |
+| Solve 200 Problems | ⬜ Pending | — |
+| Solve 250 Problems | ⬜ Pending | — |
+| Solve 300 Problems | ⬜ Pending | — |
+| Solve 350 Problems | ⬜ Pending | — |
+| Solve 400 Problems | ⬜ Pending | — |
+| Solve 450 Problems | ⬜ Pending | — |
+| First Coding Contest | ⬜ Pending | — |
+| First Mock Interview | ⬜ Pending | — |
+| Complete DSA Revision | ⬜ Pending | — |
+
+---
+
 ## 🛠️ Tools and Technologies
+
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge)
+![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
 
 - Language: Java
 - Editor: Visual Studio Code
 - Version Control: Git & GitHub
+- Documentation: Markdown
+- Diagrams: Mermaid
+
+---
 
 ## 💻 Practice Platforms
 
@@ -90,50 +424,127 @@ Each solution aims to include:
 - [HackerRank](https://www.hackerrank.com/)
 - [Codeforces](https://codeforces.com/)
 
+---
+
 ## 🚀 How to Run
 
-Clone the repository.
+### Prerequisites
+
+- Java Development Kit (JDK)
+- Git
+- Any Java-compatible code editor
+
+### Step 1 — Clone the repository
 
 ```bash
-git clone https://github.com/heypratap/dsa-in-java.git
+git clone https://github.com/heypratap/Data-Structures-and-Algorithms.git
 ```
 
-Navigate to a topic folder.
+### Step 2 — Navigate to the repository
 
 ```bash
-cd dsa-in-java/01-Mathematics
+cd Data-Structures-and-Algorithms
 ```
 
-Compile the Java file.
+### Step 3 — Navigate to a topic folder
+
+```bash
+cd 01-Mathematics
+```
+
+### Step 4 — Compile the Java file
 
 ```bash
 javac CountDigits.java
 ```
 
-Run the program.
+### Step 5 — Run the program
 
 ```bash
 java CountDigits
 ```
 
+---
+
 ## 📈 Progress Tracker
 
-I maintain a separate progress tracker to record solved problems,
-daily learning, mistakes and revision schedules.
+I maintain a separate progress tracker to record my
+learning journey, solved problems and milestones.
 
-[View My Progress](./PROGRESS.md)
+It includes:
 
-## 📝 Learning Notes
+- Overall problem statistics
+- Topic-wise progress
+- Daily learning logs
+- Problem-solving approaches
+- Independent and assisted solutions
+- Important mistakes and learnings
+- Milestone tracking
 
-- [Mistakes and Learnings](./Notes/Mistakes.md)
+[View My Progress →](./PROGRESS.md)
+
+---
+
+## 📚 Learning Notes
+
+| Resource | Description |
+|----------|-------------|
+| [Progress Tracker](./PROGRESS.md) | Daily learning logs and completed problems |
+| [Mistakes and Learnings](./Notes/Mistakes.md) | Detailed mistakes, corrections and explanations |
+| [Mathematics](./01-Mathematics/) | Mathematical and digit manipulation problems |
+
+---
+
+## 🤝 Contributions
+
+I'm continuously learning and improving this repository.
+
+If you discover a better approach, identify a mistake or
+have an interesting optimization, your contributions are welcome.
+
+You can help by:
+
+- Reporting incorrect solutions.
+- Suggesting optimized approaches.
+- Improving documentation.
+- Suggesting additional edge cases.
+- Sharing interview questions.
+- Submitting pull requests.
+
+[Open an Issue](https://github.com/heypratap/Data-Structures-and-Algorithms/issues)
+
+---
 
 ## 👨‍💻 Author
 
-**Pratap Yadav**
+### Pratap Yadav
 
-- [GitHub](https://github.com/heypratap)
-- [LeetCode](https://leetcode.com/u/heypratap)
-- [LinkedIn](https://www.linkedin.com/in/heypratap)
-- [X/Twitter](https://x.com/heypruhtap)
+BCA graduate and aspiring Software Engineer.
+
+Currently learning Java, Data Structures and Algorithms,
+and Full Stack Development while sharing my journey in public.
+
+I'm always happy to connect with developers, students
+and people preparing for software engineering interviews.
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/heypratap)
+[![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/heypratap)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/heypratap)
+[![X](https://img.shields.io/badge/Twitter-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/heypruhtap)
 
 ---
+
+<div align="center">
+
+## Let's Learn Together
+
+If you're also learning DSA or preparing for coding interviews,
+feel free to follow along and solve these problems with me.
+
+**⭐ Star this repository if you find it helpful.**
+
+10 problems completed. 440 more to go.
+
+[Follow My Journey](https://github.com/heypratap) • [View Progress](./PROGRESS.md) • [Explore Mistakes](./Notes/Mistakes.md)
+
+</div>
