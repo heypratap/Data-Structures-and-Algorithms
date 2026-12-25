@@ -519,7 +519,7 @@ You can help by:
 
 ### Pratap Yadav
 
-BCA graduate and aspiring Software Engineer.
+An aspiring Software Engineer.
 
 Currently learning Java, Data Structures and Algorithms,
 and Full Stack Development while sharing my journey in public.
@@ -530,7 +530,7 @@ and people preparing for software engineering interviews.
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/heypratap)
 [![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/heypratap)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/heypratap)
-[![X](https://img.shields.io/badge/Twitter-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/heypruhtap)
+[![X](https://img.shields.io/badge/Twitter-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/heyprataap)
 
 ---
 
