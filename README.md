@@ -7,8 +7,7 @@
 ![Java](https://img.shields.io/badge/Language-Java-orange?style=for-the-badge)
 ![DSA](https://img.shields.io/badge/Focus-DSA-blue?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-In_Progress-green?style=for-the-badge)
-![Progress](https://img.shields.io/badge/Solved-10%2F450-brightgreen?style=for-the-badge)
-
+![Progress](https://img.shields.io/badge/Solved-11%2F450-brightgreen?style=for-the-badge)
 ![GitHub stars](https://img.shields.io/github/stars/heypratap/Data-Structures-and-Algorithms?style=flat-square)
 ![GitHub forks](https://img.shields.io/github/forks/heypratap/Data-Structures-and-Algorithms?style=flat-square)
 ![GitHub last commit](https://img.shields.io/github/last-commit/heypratap/Data-Structures-and-Algorithms?style=flat-square)
@@ -135,7 +134,7 @@ and developers can learn alongside me.
 | 08 | Frequency of All Digits | 🟢 Easy | Frequency Array | [Java](./01-Mathematics/DigitFrequency.java) |
 | 09 | Reverse a Number | 🟢 Easy | Number Reconstruction | [Java](./01-Mathematics/ReverseNumber.java) |
 | 10 | [Palindrome Number — LC 9](https://leetcode.com/problems/palindrome-number/) | 🟢 Easy | Full and Half Reversal | [Java](./01-Mathematics/PalindromeNumber.java) |
-
+| 11 | Armstrong Number | 🟢 Easy | Math.pow(), Custom Power and Memoization | [Java](./01-Mathematics/ArmstrongNumber.java) |
 ---
 
 ## 🧠 Problem-Solving Approach
@@ -198,7 +197,7 @@ flowchart TD
 - [x] Frequency Arrays
 - [x] Number Reconstruction
 - [x] Palindrome Numbers
-- [ ] Armstrong Numbers
+- [x] Armstrong Numbers
 - [ ] Reverse Integer with Overflow Handling
 - [ ] Divisors of a Number
 - [ ] Prime Numbers
@@ -548,3 +547,6 @@ feel free to follow along and solve these problems with me.
 [Follow My Journey](https://github.com/heypratap) • [View Progress](./PROGRESS.md) • [Explore Mistakes](./Notes/Mistakes.md)
 
 </div>
+
+
+

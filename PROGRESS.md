@@ -10,17 +10,17 @@
 
 | Difficulty | Target | Solved |
 |------------|--------|--------|
-| Easy       | 150    | 10     |
+| Easy       | 150    | 11     |
 | Medium     | 220    | 0      |
 | Hard       | 80     | 0      |
-| Total      | 450    | 10     |
+| Total      | 450    | 11     |
 
 ## 2. Topic-wise Progress
 
 | Topic | Solved | Status |
 |-------|--------|--------|
 | Time & Space Complexity | — | ✅ Completed |
-| Mathematics | 10 | 🟡 In Progress |
+| Mathematics | 11 | 🟡 In Progress |
 | Patterns | 0 | ⬜ Pending |
 | Recursion | 0 | ⬜ Pending |
 | Bit Manipulation | 0 | ⬜ Pending |
@@ -77,6 +77,13 @@
 | 24 Dec | Optimization | Understanding half reversal for palindrome checking |
 | 24 Dec | Mathematics | Handling odd and even digit counts |
 | 24 Dec | Java | Preventing integer overflow during number reversal |
+| 25 Dec | Mathematics | Armstrong numbers and exponentiation |
+| 25 Dec | Java | Math.pow() and explicit type casting |
+| 25 Dec | Mathematics | Implementing a custom power function |
+| 25 Dec | Time Complexity | Analyzing function calls inside loops |
+| 25 Dec | Optimization | Early termination using non-negative running sums |
+| 25 Dec | Optimization | Introduction to precomputation and memoization |
+| 25 Dec | Java | Understanding intermediate arithmetic overflow |
 
 ## 4. Problem Solving Tracker
 
@@ -92,6 +99,7 @@
 | 08 | 21 Dec 2026 | [Frequency of All Digits](./01-Mathematics/DigitFrequency.java) | Easy | Frequency Array and Direct Addressing | 🟠 |
 | 09 | 22 Dec 2026 | [Reverse a Number](./01-Mathematics/ReverseNumber.java) | Easy | Digit Extraction and Number Reconstruction | 🟢 |
 | 10 | 24 Dec 2026 | [Palindrome Number (LC 9)](./01-Mathematics/PalindromeNumber.java) | Easy | Full Reversal | 🟢 |
+| 11 | 25 Dec 2026 | [Armstrong Number](./01-Mathematics/ArmstrongNumber.java) | Easy | Math.pow() and Custom Exponentiation | 🟢 |
 
 ### Status Guide
 
@@ -111,6 +119,9 @@
 - Early termination can improve performance without changing worst-case complexity.
 - Multiple operations can be combined into a single traversal.
 - Reducing iterations by a constant factor does not change asymptotic complexity.
+- Sequential loop complexities are added.
+- Analyze the complexity of functions called inside loops.
+- Calling an O(d) function d times results in O(d²) complexity.
 
 ### Space Complexity
 
@@ -156,6 +167,20 @@
 - Ignore the middle digit when comparing odd-length palindromes.
 - Full and half reversal have O(log n) time complexity.
 
+### Armstrong Numbers and Exponentiation
+
+- An Armstrong number equals the sum of its digits raised to its digit count.
+- Every non-negative single-digit number is an Armstrong number.
+- Count the digits before calculating the sum of powers.
+- The exponent depends on the total number of digits.
+- Initialize the power calculation result with 1.
+- Use long for intermediate power calculations and accumulated sums.
+- Terminate early when the running sum exceeds the original number.
+- Repeated multiplication requires O(exponent) time.
+- Store repeated calculations to avoid recomputation.
+- Precomputation trades additional storage for reusable results.
+- Memoization stores previously calculated results for future use.
+
 ### Frequency Arrays
 
 - Use values as indices when the value range is small and known.
@@ -166,6 +191,7 @@
 - Direct addressing uses values as array indices.
 - Verify that every possible value is a valid array index.
 - A single traversal can calculate the frequency of every digit.
+- Fixed-size arrays can cache the powers of decimal digits.
 
 ### Recursion
 
@@ -180,6 +206,7 @@
 - `(n & 1) == 0` checks whether a number is even.
 - `(n & 1) == 1` checks whether a number is odd.
 - The least significant bit determines integer parity.
+- The ^ operator performs bitwise XOR in Java.
 
 ### Java Specific Learnings
 
@@ -194,6 +221,10 @@
 - Applying Math.abs() removes the original sign.
 - Reversing an int can produce a value exceeding Integer.MAX_VALUE.
 - Using long prevents overflow when reversing a 32-bit integer.
+- Math.pow() returns a double.
+- A method's return type does not control intermediate arithmetic.
+- Avoid unnecessary casting when a method already returns the required type.
+- Individual values can fit in int while their accumulated sum overflows.
 
 ### Problem-Solving Improvements
 
@@ -210,6 +241,8 @@
 - Justify overflow analysis mathematically using problem constraints.
 - Recheck constraints whenever moving to a new problem.
 - Explore whether processing only part of the input is sufficient.
+- Identify repeated calculations that can be cached.
+- Test helper methods independently.
 
 ## 6. Milestones
 

@@ -6,9 +6,9 @@ concepts to remember during interview preparation.
 
 - Language: Java
 - Started: 14 December 2026
-- Last Updated: 22 December 2026
-- Problems Solved: 9
-- Mistakes Documented: 14
+- Last Updated: 25 December 2026
+- Problems Solved: 11
+- Mistakes Documented: 20
 - Current Topic: Mathematics
 
 ---
@@ -24,6 +24,7 @@ concepts to remember during interview preparation.
 7. [Code Quality Improvements](#7-code-quality-improvements)
 8. [Problem-Solving Checklist](#8-problem-solving-checklist)
 9. [Key Takeaways](#9-key-takeaways)
+10. [Solution Index](#solution-index)
 
 ---
 
@@ -35,12 +36,12 @@ Initially, I assumed that a single loop always has O(n)
 time complexity.
 
 ```java
-for (int i = 1; i <= n; i *= 2) {
+for (long i = 1; i <= n; i *= 2) {
     System.out.println(i);
 }
 ```
 
-### Correction
+#### Correction
 
 The value of i doubles after every iteration.
 
@@ -54,10 +55,14 @@ Total iterations = 5
 
 Time Complexity: O(log n)
 
-For the general pattern, assuming no integer overflow,
-the number of iterations is floor(log₂(n)) + 1.
+For positive n, assuming no integer overflow,
+the number of iterations is:
 
-### Learning
+$$
+\lfloor \log_2(n) \rfloor + 1
+$$
+
+#### Learning
 
 Always analyze four components of a loop.
 
@@ -66,7 +71,7 @@ Always analyze four components of a loop.
 - Update statement
 - Operations inside the loop
 
-### Common Loop Complexities
+#### Common Loop Complexities
 
 | Update Statement | Time Complexity |
 |------------------|-----------------|
@@ -91,13 +96,13 @@ for (int i = 0; i < n; i *= 2) {
 }
 ```
 
-### Problem
+#### Problem
 
 Multiplying zero by any number always produces zero.
 
 The loop never progresses for positive n.
 
-### Correction
+#### Correction
 
 ```java
 for (long i = 1; i < n; i *= 2) {
@@ -105,7 +110,7 @@ for (long i = 1; i < n; i *= 2) {
 }
 ```
 
-### Learning
+#### Learning
 
 - Ensure the update statement progresses towards termination.
 - An infinite loop does not necessarily consume increasing memory.
@@ -133,11 +138,109 @@ For n = 32:
 
 Time Complexity: O(n log n)
 
-### Learning
+#### Learning
 
 - Nested loops do not always have O(n²) complexity.
 - Analyze the number of iterations of each loop.
 - Check whether the inner loop depends on the outer loop.
+
+---
+
+### Learning — Sequential Loops
+
+```java
+while (temp > 0) {
+    temp /= 10;
+    digitCount++;
+}
+
+while (n > 0) {
+    sum += n % 10;
+    n /= 10;
+}
+```
+
+Both loops execute independently and sequentially.
+
+$$
+O(\log n) + O(\log n)
+$$
+
+$$
+= O(2\log n)
+$$
+
+$$
+= O(\log n)
+$$
+
+#### Learning
+
+- Add the complexities of sequential operations.
+- Ignore constant factors during asymptotic analysis.
+- Consider the dominant term when simplifying complexity.
+
+---
+
+### Learning — Function Calls Inside Loops
+
+```java
+while (temp > 0) {
+
+    int digit = temp % 10;
+
+    sum += power(digit, digitCount);
+
+    temp /= 10;
+}
+```
+
+The time complexity also depends on the implementation
+of the power function.
+
+```java
+public static long power(int base, int exponent) {
+
+    long result = 1;
+
+    for (int i = 0; i < exponent; i++) {
+        result *= base;
+    }
+
+    return result;
+}
+```
+
+Let d represent the number of digits.
+
+- Outer loop executes d times.
+- The power function performs d multiplications per call.
+- Total multiplications in the worst case = d × d.
+
+$$
+O(d^2)
+$$
+
+Since d grows logarithmically with n:
+
+$$
+O((\log n)^2)
+$$
+
+#### Learning
+
+Always analyze the cost of methods called inside loops.
+
+### Complexity Calculation Rules
+
+| Pattern | Calculation |
+|---------|-------------|
+| Sequential operations | Add complexities |
+| Independent nested loops | Multiply iteration counts |
+| Dependent nested loops | Calculate total iterations |
+| Function inside a loop | Include the cost of each function call |
+| Constant factors | Ignore during simplification |
+| Multiple growth terms | Keep the dominant term |
 
 ---
 
@@ -148,7 +251,7 @@ Time Complexity: O(n log n)
 I initially documented O(1) space complexity for both
 iterative and recursive digit manipulation solutions.
 
-### Example
+#### Example
 
 ```java
 public static int sumOfDigits(int n) {
@@ -161,7 +264,7 @@ public static int sumOfDigits(int n) {
 }
 ```
 
-### Correction
+#### Correction
 
 Every active recursive call requires a stack frame.
 
@@ -183,7 +286,7 @@ Maximum active calls = 5
 | Iterative | O(log n) | O(1) |
 | Recursive | O(log n) | O(log n) |
 
-### Learning
+#### Learning
 
 Always include the maximum recursive call stack depth
 when calculating auxiliary space complexity.
@@ -210,12 +313,29 @@ does not depend on the input.
 | int[2 * n] | O(n) |
 | int[n][n] | O(n²) |
 
-### Learning
+#### Learning
 
 - Space complexity measures memory growth relative to input size.
 - O(10), O(26) and O(256) simplify to O(1).
 - A large fixed-size array still has constant space complexity.
 - Constant space does not necessarily mean low memory usage.
+
+---
+
+### Learning — Multiple Fixed-Size Arrays
+
+```java
+long[] powers = new long[10];
+boolean[] calculated = new boolean[10];
+```
+
+Both arrays have a fixed length independent of the input.
+
+$$
+O(10) + O(10) = O(20) = O(1)
+$$
+
+The number of arrays alone does not determine space complexity.
 
 ---
 
@@ -225,7 +345,7 @@ does not depend on the input.
 
 [View Solution](../01-Mathematics/CountDigits.java)
 
-### Important Edge Case
+#### Important Edge Case
 
 Input: 0
 
@@ -234,7 +354,7 @@ Expected Output: 1
 A standard while loop with the condition `n > 0`
 will never execute when n is zero.
 
-### Approach 1 — Explicit Condition
+#### Approach 1 — Explicit Condition
 
 ```java
 if (n == 0) {
@@ -242,7 +362,7 @@ if (n == 0) {
 }
 ```
 
-### Approach 2 — Do-While Loop
+#### Approach 2 — Do-While Loop
 
 ```java
 int count = 0;
@@ -253,7 +373,7 @@ do {
 } while (n > 0);
 ```
 
-### Approach 3 — Mathematical Formula
+#### Approach 3 — Mathematical Formula
 
 For positive integers:
 
@@ -269,7 +389,7 @@ if (n == 0) {
 return (int) Math.log10(n) + 1;
 ```
 
-### Learning
+#### Learning
 
 - Zero is a single-digit number.
 - A do-while loop executes at least once.
@@ -277,7 +397,7 @@ return (int) Math.log10(n) + 1;
 - Logarithmic formulas require special handling for zero.
 - Floating-point calculations may introduce precision limitations.
 
-### Complexity
+#### Complexity
 
 | Approach | Time | Space |
 |----------|------|-------|
@@ -291,7 +411,7 @@ return (int) Math.log10(n) + 1;
 
 [View Solution](../01-Mathematics/SumOfDigits.java)
 
-### Mistake 04 — Redundant condition
+#### Mistake 04 — Redundant condition
 
 ```java
 int sum = 0;
@@ -301,7 +421,7 @@ if (n == 0) {
 }
 ```
 
-### Correction
+#### Correction
 
 ```java
 int sum = 0;
@@ -316,7 +436,7 @@ return sum;
 
 The initial value of sum already handles zero.
 
-### Recursive Approach
+#### Recursive Approach
 
 ```java
 public static int sumOfDigits(int n) {
@@ -329,7 +449,7 @@ public static int sumOfDigits(int n) {
 }
 ```
 
-### Learning
+#### Learning
 
 - Avoid unnecessary conditions.
 - Initialize the sum with zero.
@@ -340,7 +460,7 @@ $$
 x + 0 = x
 $$
 
-### Complexity
+#### Complexity
 
 | Approach | Time | Auxiliary Space |
 |----------|------|-----------------|
@@ -353,7 +473,7 @@ $$
 
 [View Solution](../01-Mathematics/ProductOfDigits.java)
 
-### Mistake 05 — Overlapping conditions
+#### Mistake 05 — Overlapping conditions
 
 ```java
 if (n == 0) {
@@ -365,7 +485,7 @@ if (n < 10) {
 }
 ```
 
-### Correction
+#### Correction
 
 ```java
 if (n < 10) {
@@ -376,19 +496,19 @@ if (n < 10) {
 The second condition already handles zero for
 non-negative inputs.
 
-### Learning
+#### Learning
 
 Always check whether an existing condition covers
 another condition.
 
 ---
 
-### Mistake 06 — Missing early termination
+#### Mistake 06 — Missing early termination
 
 Once a zero digit is encountered, the final product
 will always be zero.
 
-### Optimization
+#### Optimization
 
 ```java
 int digit = n % 10;
@@ -398,7 +518,7 @@ if (digit == 0) {
 }
 ```
 
-### Example
+#### Example
 
 Input: 987654302
 
@@ -407,7 +527,7 @@ Input: 987654302
 | Original | 9 |
 | Optimized | 2 |
 
-### Learning
+#### Learning
 
 - Initialize the product with one.
 - One is the multiplicative identity.
@@ -422,7 +542,7 @@ $$
 x \times 0 = 0
 $$
 
-### Recursive Base Case
+#### Recursive Base Case
 
 ```java
 if (n < 10) {
@@ -433,7 +553,7 @@ if (n < 10) {
 Returning zero after removing every digit would
 incorrectly make every product zero.
 
-### Complexity
+#### Complexity
 
 | Approach | Best Time | Worst Time | Auxiliary Space |
 |----------|-----------|------------|-----------------|
@@ -448,7 +568,7 @@ incorrectly make every product zero.
 
 [LeetCode 1281](https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer/)
 
-### Learning — Single Traversal
+#### Learning — Single Traversal
 
 Calculate both the sum and product during the same traversal.
 
@@ -469,12 +589,10 @@ while (n > 0) {
 return product - sum;
 ```
 
-### Important Observation
+#### Important Observation
 
 Early termination after encountering zero would
 produce an incorrect result in general.
-
-For example:
 
 ```text
 Input: 105
@@ -487,7 +605,7 @@ Result = 0 - 6 = -6
 
 The remaining digits are still required to calculate the sum.
 
-### Learning
+#### Learning
 
 - Combine independent calculations in a single traversal.
 - Avoid repeated digit extraction.
@@ -495,7 +613,7 @@ The remaining digits are still required to calculate the sum.
 - Apply early termination only when the remaining input
   cannot change the final result.
 
-### Complexity
+#### Complexity
 
 | Time Complexity | Space Complexity |
 |-----------------|------------------|
@@ -507,7 +625,7 @@ The remaining digits are still required to calculate the sum.
 
 [View Solution](../01-Mathematics/CountEvenOddDigits.java)
 
-### Important Edge Case
+#### Important Edge Case
 
 Input: 0
 
@@ -515,7 +633,7 @@ Expected Output: [1, 0]
 
 Zero is an even digit.
 
-### Approach 1 — Modulo Operator
+#### Approach 1 — Modulo Operator
 
 ```java
 if (digit % 2 == 0) {
@@ -525,7 +643,7 @@ if (digit % 2 == 0) {
 }
 ```
 
-### Approach 2 — Bitwise AND
+#### Approach 2 — Bitwise AND
 
 ```java
 if ((digit & 1) == 0) {
@@ -535,7 +653,7 @@ if ((digit & 1) == 0) {
 }
 ```
 
-### Understanding Binary Parity
+#### Understanding Binary Parity
 
 | Decimal | Binary | Last Bit | Type |
 |---------|--------|----------|------|
@@ -550,7 +668,7 @@ if ((digit & 1) == 0) {
 | 8 | 1000 | 0 | Even |
 | 9 | 1001 | 1 | Odd |
 
-### Learning
+#### Learning
 
 - Every even integer has a least significant bit of 0.
 - Every odd integer has a least significant bit of 1.
@@ -558,7 +676,7 @@ if ((digit & 1) == 0) {
 - Returning an array of size two requires constant space.
 - A do-while loop can handle the zero edge case automatically.
 
-### Complexity
+#### Complexity
 
 | Time Complexity | Space Complexity |
 |-----------------|------------------|
@@ -570,7 +688,7 @@ if ((digit & 1) == 0) {
 
 [View Solution](../01-Mathematics/LargestSmallestDigit.java)
 
-### Correct Initialization
+#### Correct Initialization
 
 ```java
 int largest = 0;
@@ -579,7 +697,7 @@ int smallest = 9;
 
 Decimal digits always lie between 0 and 9.
 
-### Incorrect Initialization
+#### Incorrect Initialization
 
 ```java
 int largest = 0;
@@ -589,7 +707,7 @@ int smallest = 0;
 The smallest value would remain zero even when
 the input does not contain zero.
 
-### Example
+#### Example
 
 ```text
 Input: 5832
@@ -598,12 +716,12 @@ Incorrect Output: [8, 0]
 Correct Output: [8, 2]
 ```
 
-### Mistake 07 — Missing early termination opportunity
+#### Mistake 07 — Missing early termination opportunity
 
 Initially, I considered only the zero input when
 thinking about early termination.
 
-### Correction
+#### Correction
 
 ```java
 if (largest == 9 && smallest == 0) {
@@ -614,7 +732,7 @@ if (largest == 9 && smallest == 0) {
 Once both extreme values are found, no remaining
 digit can change the result.
 
-### Example
+#### Example
 
 Input: 876543209
 
@@ -623,7 +741,7 @@ Input: 876543209
 | Original | 9 |
 | Optimized | 2 |
 
-### Learning
+#### Learning
 
 - Understand the possible range of input values.
 - Initialize minimum and maximum variables carefully.
@@ -631,7 +749,7 @@ Input: 876543209
   need updating during the same iteration.
 - Stop processing when the best possible result is guaranteed.
 
-### Alternative Initialization for Arrays
+#### Alternative Initialization for Arrays
 
 ```java
 int largest = Integer.MIN_VALUE;
@@ -645,7 +763,7 @@ int largest = arr[0];
 int smallest = arr[0];
 ```
 
-### Complexity
+#### Complexity
 
 | Best Case | Worst Case | Space |
 |-----------|------------|-------|
@@ -657,7 +775,7 @@ int smallest = arr[0];
 
 [View Solution](../01-Mathematics/DigitFrequency.java)
 
-### Mistake 11 — Confusing edge cases with early termination
+#### Mistake 11 — Confusing edge cases with early termination
 
 Initially, I considered handling n = 0 and d = 0
 as an opportunity for early termination.
@@ -673,7 +791,7 @@ This handles a special input before the traversal begins.
 While counting occurrences, the remaining digits may
 contain additional matches.
 
-### Correct Approach
+#### Correct Approach
 
 ```java
 int count = 0;
@@ -692,13 +810,13 @@ do {
 return count;
 ```
 
-### Learning
+#### Learning
 
 - Searching for existence can stop after the first match.
 - Counting occurrences generally requires a complete traversal.
 - Edge case handling and early termination serve different purposes.
 
-### Comparison
+#### Comparison
 
 | Problem | Early Termination |
 |---------|-------------------|
@@ -706,10 +824,12 @@ return count;
 | Largest and Smallest Digit | When both 0 and 9 are found |
 | Frequency of a Digit | Generally requires complete traversal |
 | Check if a Digit Exists | When the first match is found |
+| Palindrome Number | Negative input or positive input ending in zero |
+| Armstrong Number | When the running sum exceeds the original number |
 
 ---
 
-### Mistake 12 — Confusion about fixed-size array complexity
+#### Mistake 12 — Confusion about fixed-size array complexity
 
 Initially, I considered an array of size 10 to have
 O(n) or O(10) space complexity.
@@ -718,18 +838,16 @@ O(n) or O(10) space complexity.
 int[] frequency = new int[10];
 ```
 
-### Correction
+#### Correction
 
 The size of the array remains constant regardless of
 the number of digits in the input.
-
-Therefore:
 
 $$
 O(10) = O(1)
 $$
 
-### Learning
+#### Learning
 
 - Fixed-size arrays require constant space.
 - Consider whether the array size depends on input size.
@@ -741,7 +859,7 @@ $$
 
 [View Solution](../01-Mathematics/DigitFrequency.java)
 
-### Mistake 13 — Redundant zero check inside a do-while loop
+#### Mistake 13 — Redundant zero check inside a do-while loop
 
 While implementing digit frequency counting, I added
 an explicit condition inside a do-while loop.
@@ -752,7 +870,7 @@ if (n == 0 && d == 0) {
 }
 ```
 
-### Correction
+#### Correction
 
 A do-while loop already processes the input at least once.
 
@@ -771,7 +889,7 @@ do {
 
 This automatically handles zero correctly.
 
-### Learning — Direct Addressing
+#### Learning — Direct Addressing
 
 When values belong to a small, known range,
 they can be used directly as array indices.
@@ -794,7 +912,7 @@ public static int[] countAllDigits(int n) {
 }
 ```
 
-### Dry Run
+#### Dry Run
 
 Input: 1223342
 
@@ -814,13 +932,13 @@ Final frequency array:
 [0, 1, 3, 2, 1, 0, 0, 0, 0, 0]
 ```
 
-### Why is this safe?
+#### Why is this safe?
 
 - Every decimal digit belongs to the range 0 to 9.
 - An array of length 10 has valid indices from 0 to 9.
 - Every extracted digit is a valid index for non-negative inputs.
 
-### Frequency Array Patterns
+#### Frequency Array Patterns
 
 | Data | Array Size | Index Expression |
 |------|------------|------------------|
@@ -830,7 +948,7 @@ Final frequency array:
 | ASCII characters | 128 | ch |
 | Integers from 0 to 100 | 101 | num |
 
-### Complexity
+#### Complexity
 
 | Operation | Complexity |
 |-----------|------------|
@@ -839,7 +957,7 @@ Final frequency array:
 | Accessing frequency | O(1) |
 | Auxiliary space | O(1) |
 
-### Future Applications
+#### Future Applications
 
 - Finding duplicates
 - Character frequency counting
@@ -848,6 +966,7 @@ Final frequency array:
 - Finding the most frequent element
 - Sliding window problems
 - Hashing
+- Caching repeated calculations
 
 ---
 
@@ -855,18 +974,18 @@ Final frequency array:
 
 [View Solution](../01-Mathematics/ReverseNumber.java)
 
-### Mistake 14 — Assuming Math.abs() alone handles negative numbers
+#### Mistake 14 — Assuming Math.abs() alone handles negative numbers
 
 Initially, I suggested converting negative numbers
 to positive numbers using Math.abs() before reversal.
 
-### Problem
+#### Problem
 
 - The original sign must be preserved.
 - Math.abs(Integer.MIN_VALUE) cannot produce a positive int.
 - An additional sign restoration step would be required.
 
-### Alternative Approach
+#### Alternative Approach
 
 ```java
 public static int reverseNumber(int n) {
@@ -889,7 +1008,7 @@ public static int reverseNumber(int n) {
 This supports negative inputs when the reversed
 result fits within the integer range.
 
-### Dry Run — Positive Number
+#### Dry Run — Positive Number
 
 Input: 12345
 
@@ -901,7 +1020,7 @@ Input: 12345
 | 12 | 2 | 543 × 10 + 2 | 5432 |
 | 1 | 1 | 5432 × 10 + 1 | 54321 |
 
-### Dry Run — Negative Number
+#### Dry Run — Negative Number
 
 Input: -1234
 
@@ -912,7 +1031,7 @@ Input: -1234
 | -12 | -2 | -432 |
 | -1 | -1 | -4321 |
 
-### Learning — Number Reconstruction
+#### Learning — Number Reconstruction
 
 ```java
 reversedNumber = reversedNumber * 10 + digit;
@@ -925,7 +1044,7 @@ reversedNumber = reversedNumber * 10 + digit;
 - A non-zero remainder follows the dividend's sign.
 - Using `n != 0` allows traversal of negative numbers.
 
-### Handling Trailing Zeros
+#### Handling Trailing Zeros
 
 ```text
 Input: 1200
@@ -938,7 +1057,7 @@ Step 4: 2 × 10 + 1 = 21
 Output: 21
 ```
 
-### Learning — Integer Overflow Analysis
+#### Learning — Integer Overflow Analysis
 
 For inputs between 0 and 1,000,000,000:
 
@@ -953,7 +1072,7 @@ For unrestricted 32-bit integer inputs, the reversed
 number may exceed the integer range and requires
 explicit overflow handling.
 
-### Complexity
+#### Complexity
 
 | Type | Complexity |
 |------|------------|
@@ -968,12 +1087,12 @@ explicit overflow handling.
 
 [LeetCode 9](https://leetcode.com/problems/palindrome-number/)
 
-### Mistake 15 — Assuming positive numbers ending in zero can be palindromes
+#### Mistake 15 — Assuming positive numbers ending in zero can be palindromes
 
 Initially, I assumed that a positive integer ending
 in zero could be a palindrome.
 
-### Correction
+#### Correction
 
 A positive integer ending in zero would need to
 start with zero to be a palindrome.
@@ -987,7 +1106,7 @@ Leading zeros have no effect on an integer's value.
 | 1000 | 1 | False |
 | 0 | 0 | True |
 
-### Early Termination
+#### Early Termination
 
 ```java
 if (x < 0 || (x % 10 == 0 && x != 0)) {
@@ -997,7 +1116,7 @@ if (x < 0 || (x % 10 == 0 && x != 0)) {
 
 ---
 
-### Mistake 16 — Assuming integer reversal cannot overflow
+#### Mistake 16 — Assuming integer reversal cannot overflow
 
 The previous reverse-number problem had a maximum
 input of 1,000,000,000.
@@ -1005,7 +1124,7 @@ input of 1,000,000,000.
 This problem accepts the complete signed 32-bit
 integer range.
 
-### Example
+#### Example
 
 ```text
 Input: 2147483647
@@ -1017,13 +1136,38 @@ Integer.MAX_VALUE: 2147483647
 
 The reversed value exceeds the maximum integer limit.
 
-### Correction
+#### Correction
 
 ```java
 long reversedNum = 0;
 ```
 
-### Learning
+#### Full Reversal Approach
+
+```java
+public static boolean isPalindromeFull(int x) {
+
+    if (x < 0) {
+        return false;
+    }
+
+    int originalNumber = x;
+    long reversedNumber = 0;
+
+    while (x > 0) {
+
+        int digit = x % 10;
+
+        reversedNumber = reversedNumber * 10 + digit;
+
+        x /= 10;
+    }
+
+    return originalNumber == reversedNumber;
+}
+```
+
+#### Learning
 
 - Always recheck problem constraints.
 - Intermediate calculations can overflow.
@@ -1032,12 +1176,12 @@ long reversedNum = 0;
 
 ---
 
-### Mistake 17 — Assuming complete reversal is necessary
+#### Mistake 17 — Assuming complete reversal is necessary
 
 Initially, I assumed that detecting a palindrome
 requires reversing the complete number.
 
-### Optimized Approach
+#### Optimized Approach
 
 Reverse approximately half of the digits and compare
 them with the remaining portion.
@@ -1065,7 +1209,26 @@ public static boolean isPalindromeOptimized(int x) {
 }
 ```
 
-### Even-Length Palindrome
+#### Algorithm Flow
+
+```mermaid
+flowchart TD
+    A["Input x"] --> B{"Negative or positive ending in zero?"}
+    B -->|Yes| C["Return false"]
+    B -->|No| D["Initialize reversedHalf to 0"]
+    D --> E{"x greater than reversedHalf?"}
+    E -->|Yes| F["Extract last digit"]
+    F --> G["Append digit to reversedHalf"]
+    G --> H["Remove last digit from x"]
+    H --> E
+    E -->|No| I{"Both halves equal?"}
+    I -->|Yes| J["Return true"]
+    I -->|No| K{"Equal after removing middle digit?"}
+    K -->|Yes| J
+    K -->|No| C
+```
+
+#### Even-Length Palindrome
 
 Input: 1221
 
@@ -1081,9 +1244,17 @@ x == reversedHalf
 
 Result: true
 
-### Odd-Length Palindrome
+#### Odd-Length Palindrome
 
 Input: 12321
+
+| Iteration | Remaining Number | Reversed Half |
+|-----------|------------------|---------------|
+| Initial | 12321 | 0 |
+| 1 | 1232 | 1 |
+| 2 | 12 | 12 |
+
+Correction for the complete digit-by-digit traversal:
 
 | Iteration | Remaining Number | Reversed Half |
 |-----------|------------------|---------------|
@@ -1100,21 +1271,508 @@ Result: true
 
 The middle digit can be ignored.
 
-### Complexity Comparison
+#### Complexity Comparison
 
 | Approach | Time | Space |
 |----------|------|-------|
 | Full Reversal | O(log n) | O(1) |
 | Half Reversal | O(log n) | O(1) |
 
-### Learning
+#### Learning
 
 - Full traversal is not always necessary.
 - Mathematical properties can simplify algorithms.
-- Half reversal avoids integer overflow.
+- Half reversal avoids integer overflow for int inputs.
 - Reducing iterations by a constant factor does
   not change asymptotic complexity.
-  
+- The middle digit of an odd-length palindrome can be ignored.
+
+---
+
+### Problem 11 — Armstrong Number
+
+[View Solution](../01-Mathematics/ArmstrongNumber.java)
+
+#### Mathematical Definition
+
+An Armstrong number is a non-negative integer
+that equals the sum of its digits raised to
+the power of its total number of digits.
+
+If a number contains d digits:
+
+$$
+n = \sum_{i=1}^{d} a_i^d
+$$
+
+Where each a represents an individual digit.
+
+#### Examples
+
+| Number | Calculation | Result |
+|--------|-------------|--------|
+| 0 | 0¹ | True |
+| 5 | 5¹ | True |
+| 153 | 1³ + 5³ + 3³ | True |
+| 370 | 3³ + 7³ + 0³ | True |
+| 371 | 3³ + 7³ + 1³ | True |
+| 407 | 4³ + 0³ + 7³ | True |
+| 1634 | 1⁴ + 6⁴ + 3⁴ + 4⁴ | True |
+| 9474 | 9⁴ + 4⁴ + 7⁴ + 4⁴ | True |
+| 123 | 1³ + 2³ + 3³ | False |
+
+#### Dry Run
+
+Input: 1634
+
+Total digits = 4
+
+| Input | Digit | Power | Running Sum |
+|-------|-------|------:|------------:|
+| 1634 | 4 | 256 | 256 |
+| 163 | 3 | 81 | 337 |
+| 16 | 6 | 1296 | 1633 |
+| 1 | 1 | 1 | 1634 |
+
+The final sum equals the original number.
+
+---
+
+#### Mistake 18 — Using int for the accumulated sum
+
+Initially, I used an integer variable to accumulate
+the powers of individual digits.
+
+```java
+int armstrongSum = 0;
+```
+
+#### Problem
+
+Consider the input 999999999.
+
+The number contains nine digits.
+
+Each digit contributes:
+
+$$
+9^9 = 387420489
+$$
+
+The total mathematical sum becomes:
+
+$$
+9 \times 387420489 = 3486784401
+$$
+
+| Property | Value |
+|----------|------:|
+| Individual digit power | 387420489 |
+| Total sum | 3486784401 |
+| Integer.MAX_VALUE | 2147483647 |
+
+The accumulated value exceeds the integer range.
+
+#### Correction
+
+```java
+long armstrongSum = 0;
+```
+
+#### Learning
+
+- Analyze intermediate calculations separately.
+- Individual values may fit inside int while their sum overflows.
+- Choose an appropriate data type before performing calculations.
+- Consider the maximum possible accumulated value.
+
+---
+
+#### Mistake 19 — Returning long while calculating in int
+
+#### Incorrect Approach
+
+```java
+public static long power(int base, int exponent) {
+
+    int result = 1;
+
+    for (int i = 0; i < exponent; i++) {
+        result *= base;
+    }
+
+    return result;
+}
+```
+
+#### Example
+
+```text
+Input: power(9, 10)
+
+Expected: 3486784401
+Actual: -808182895
+```
+
+The multiplication takes place using int arithmetic.
+
+The result is converted to long after the overflow
+has already occurred.
+
+#### Understanding the Overflow
+
+```mermaid
+flowchart TD
+    A["Initialize int result = 1"] --> B["Repeated multiplication"]
+    B --> C["9⁹ = 387420489"]
+    C --> D["Multiply by 9"]
+    D --> E["9¹⁰ = 3486784401"]
+    E --> F["Exceeds Integer.MAX_VALUE"]
+    F --> G["Integer overflow"]
+    G --> H["Result becomes -808182895"]
+    H --> I["Incorrect value converted to long"]
+```
+
+The original helper worked for the given Armstrong
+problem constraints, but failed when tested independently
+with larger powers.
+
+#### Correct Approach
+
+```java
+public static long power(int base, int exponent) {
+
+    long result = 1;
+
+    for (int i = 0; i < exponent; i++) {
+        result *= base;
+    }
+
+    return result;
+}
+```
+
+#### Learning
+
+- A method's return type does not determine the data type
+  used for intermediate calculations.
+- Use long throughout calculations when required.
+- Test helper methods independently.
+- Even long has a maximum storage limit.
+
+---
+
+#### Mistake 20 — Unnecessary explicit type casting
+
+#### Previous Implementation
+
+```java
+armstrongSum += (long) power(digit, digitCount);
+```
+
+#### Correction
+
+```java
+armstrongSum += power(digit, digitCount);
+```
+
+The custom power function already returns long.
+
+#### Learning
+
+| Method | Return Type |
+|--------|-------------|
+| Math.pow() | double |
+| Custom power() | long |
+
+Always check method signatures before performing
+explicit type casting.
+
+---
+
+#### Approach 1 — Using Math.pow()
+
+```java
+public static boolean isArmstrongMath(int n) {
+
+    if (n < 0) {
+        return false;
+    }
+
+    if (n < 10) {
+        return true;
+    }
+
+    int digitCount = 0;
+    int temp = n;
+
+    while (temp > 0) {
+        temp /= 10;
+        digitCount++;
+    }
+
+    temp = n;
+    long sum = 0;
+
+    while (temp > 0) {
+
+        int digit = temp % 10;
+
+        sum += (long) Math.pow(digit, digitCount);
+
+        if (sum > n) {
+            return false;
+        }
+
+        temp /= 10;
+    }
+
+    return sum == n;
+}
+```
+
+#### Approach 2 — Custom Exponentiation
+
+```java
+public static boolean isArmstrongCustom(int n) {
+
+    if (n < 0) {
+        return false;
+    }
+
+    if (n < 10) {
+        return true;
+    }
+
+    int digitCount = 0;
+    int temp = n;
+
+    while (temp > 0) {
+        temp /= 10;
+        digitCount++;
+    }
+
+    temp = n;
+    long sum = 0;
+
+    while (temp > 0) {
+
+        int digit = temp % 10;
+
+        sum += power(digit, digitCount);
+
+        if (sum > n) {
+            return false;
+        }
+
+        temp /= 10;
+    }
+
+    return sum == n;
+}
+```
+
+#### Learning — Early Termination
+
+All digit powers are non-negative.
+
+Once the running sum exceeds the original number,
+the remaining digits cannot reduce the sum.
+
+```java
+if (sum > n) {
+    return false;
+}
+```
+
+Example:
+
+```text
+Input: 199
+
+Total digits = 3
+
+First extracted digit = 9
+
+9³ = 729
+
+729 > 199
+
+Return false immediately.
+```
+
+---
+
+#### Learning — Function Calls Inside Loops
+
+Let d represent the total number of digits.
+
+Counting digits requires O(d) time.
+
+Processing d digits and calculating each power
+using repeated multiplication requires O(d²) time.
+
+| Digits | Power Calls | Multiplications per Call | Total Multiplications |
+|--------|-------------|--------------------------|-----------------------|
+| 2 | 2 | 2 | 4 |
+| 3 | 3 | 3 | 9 |
+| 4 | 4 | 4 | 16 |
+| 5 | 5 | 5 | 25 |
+| 6 | 6 | 6 | 36 |
+| 9 | 9 | 9 | 81 |
+
+These counts assume a complete traversal.
+
+Total complexity:
+
+$$
+O(d) + O(d^2) = O(d^2)
+$$
+
+Since d grows logarithmically with n:
+
+$$
+O((\log n)^2)
+$$
+
+---
+
+#### Approach 3 — Precomputation and Memoization
+
+Repeated digit powers can be stored in an array.
+
+For example, if a number contains multiple occurrences
+of the digit 9, calculating the same power repeatedly
+can be avoided.
+
+```java
+long[] powers = new long[10];
+
+boolean[] calculated = new boolean[10];
+```
+
+Calculate a power only when the digit appears
+for the first time.
+
+```java
+if (!calculated[digit]) {
+
+    powers[digit] = power(digit, digitCount);
+
+    calculated[digit] = true;
+}
+
+sum += powers[digit];
+```
+
+#### Complete Cached Approach
+
+```java
+public static boolean isArmstrongCached(int n) {
+
+    if (n < 0) {
+        return false;
+    }
+
+    if (n < 10) {
+        return true;
+    }
+
+    int digitCount = 0;
+    int temp = n;
+
+    while (temp > 0) {
+        temp /= 10;
+        digitCount++;
+    }
+
+    long[] powers = new long[10];
+    boolean[] calculated = new boolean[10];
+
+    temp = n;
+    long sum = 0;
+
+    while (temp > 0) {
+
+        int digit = temp % 10;
+
+        if (!calculated[digit]) {
+
+            powers[digit] = power(digit, digitCount);
+
+            calculated[digit] = true;
+        }
+
+        sum += powers[digit];
+
+        if (sum > n) {
+            return false;
+        }
+
+        temp /= 10;
+    }
+
+    return sum == n;
+}
+```
+
+#### Understanding the Cache
+
+For a four-digit number, the stored powers would be:
+
+| Digit | Power | Stored Value |
+|-------|-------|-------------:|
+| 0 | 0⁴ | 0 |
+| 1 | 1⁴ | 1 |
+| 2 | 2⁴ | 16 |
+| 3 | 3⁴ | 81 |
+| 4 | 4⁴ | 256 |
+| 5 | 5⁴ | 625 |
+| 6 | 6⁴ | 1296 |
+| 7 | 7⁴ | 2401 |
+| 8 | 8⁴ | 4096 |
+| 9 | 9⁴ | 6561 |
+
+The lazy caching approach calculates only the
+values required by the input.
+
+#### Important Observation
+
+A cached power depends on both the base and exponent.
+
+```text
+9⁴ = 6561
+
+9⁵ = 59049
+```
+
+A cache created for a four-digit number cannot
+be reused directly for a five-digit number.
+
+#### Complexity Comparison
+
+| Approach | Time Complexity | Auxiliary Space |
+|----------|-----------------|-----------------|
+| Math.pow() using fixed-width model | O(log n) | O(1) |
+| Custom Power | O((log n)²) | O(1) |
+| Cached Powers | O(log n) | O(1) |
+
+The cached approach calculates at most ten distinct
+digit powers because decimal digits range from 0 to 9.
+
+#### Key Takeaways
+
+- Reuse previously calculated results.
+- Analyze the cost of helper methods.
+- Test helper functions independently.
+- Fixed-size caches require constant space.
+- Java's ^ operator performs XOR.
+- Math.pow() returns a double.
+- Initialize repeated multiplication with 1.
+- Every non-negative single-digit number is an Armstrong number.
+
+---
+
 ## 4. Recursion
 
 ### Learning — Importance of a Base Case
@@ -1124,7 +1782,7 @@ Every terminating recursive solution requires:
 - A valid base case.
 - Progress towards the base case.
 
-### Incorrect Approach
+#### Incorrect Approach
 
 ```java
 public static int sumOfDigits(int n) {
@@ -1145,7 +1803,7 @@ For non-zero inputs, this eventually causes:
 java.lang.StackOverflowError
 ```
 
-### Correct Approach
+#### Correct Approach
 
 ```java
 public static int sumOfDigits(int n) {
@@ -1182,9 +1840,20 @@ flowchart TD
 | Sum of Digits | n == 0 | 0 |
 | Product of Digits | n < 10 | n |
 | Factorial | n == 0 | 1 |
+| Integer Power | exponent == 0 | 1 |
 
 A base case should preserve the mathematical
 meaning of the operation.
+
+### Recursive vs Iterative Approaches
+
+| Property | Iteration | Recursion |
+|----------|-----------|-----------|
+| Repetition | Loops | Function calls |
+| Termination | Loop condition | Base case |
+| Stack usage for digit traversal | O(1) | O(log n) |
+| Common risk | Infinite loop | Stack overflow |
+| Additional overhead | Usually lower | Function calls |
 
 ### Recursion Checklist
 
@@ -1194,6 +1863,7 @@ meaning of the operation.
 - Ensure every call progresses towards termination.
 - Understand how return values are combined.
 - Analyze recursion depth and stack memory.
+- Identify repeated subproblems.
 
 ---
 
@@ -1208,7 +1878,7 @@ return (n % 10) * productOfDigits(n / 10);
 Even if the first operand is zero, Java still
 evaluates the recursive method call.
 
-### Example
+#### Example
 
 ```java
 public static int getNumber() {
@@ -1232,7 +1902,7 @@ Method executed
 0
 ```
 
-### Learning
+#### Learning
 
 | Operator | Short-Circuit Evaluation |
 |----------|--------------------------|
@@ -1253,7 +1923,7 @@ calls need to be avoided.
 While analyzing integer overflow, I considered input
 values outside the given constraints.
 
-### Example
+#### Example
 
 Constraint:
 
@@ -1276,7 +1946,7 @@ Maximum possible digit product:
 
 The product fits within the Java int range.
 
-### Learning
+#### Learning
 
 - Read constraints carefully.
 - Calculate the maximum possible result.
@@ -1288,7 +1958,7 @@ The product fits within the Java int range.
 
 ### Mistake 10 — Assuming automatic integer promotion during overflow
 
-### Incorrect Approach
+#### Incorrect Approach
 
 ```java
 int a = 100000;
@@ -1306,7 +1976,7 @@ Output:
 The multiplication occurs using int arithmetic
 before assignment to long.
 
-### Correct Approach
+#### Correct Approach
 
 ```java
 long result = (long) a * b;
@@ -1324,7 +1994,20 @@ Output:
 10000000000
 ```
 
-### Learning
+#### Understanding Casting Order
+
+```java
+long result1 = (long) (a * b);
+long result2 = (long) a * b;
+```
+
+| Expression | Result |
+|------------|--------|
+| `(long) (a * b)` | Overflow can occur before casting |
+| `(long) a * b` | Multiplication happens using long |
+| `1L * a * b` | Multiplication happens using long |
+
+#### Learning
 
 Promote at least one operand to long before
 multiplication when the result could exceed int limits.
@@ -1344,7 +2027,7 @@ Java integer division truncates towards zero.
 
 The non-zero remainder follows the sign of the dividend.
 
-### Comparison
+#### Comparison
 
 | Expression | Result |
 |------------|-------:|
@@ -1374,11 +2057,71 @@ Output:
 The positive equivalent of Integer.MIN_VALUE
 cannot be represented using int.
 
-### Safe Approach
+#### Safe Approach
 
 ```java
 long number = Math.abs((long) n);
 ```
+
+---
+
+### Learning — Math.pow() and Exponentiation
+
+```java
+Math.pow(2, 3); // 8.0
+Math.pow(5, 2); // 25.0
+Math.pow(3, 4); // 81.0
+```
+
+Math.pow() returns a double.
+
+#### Incorrect Usage
+
+```java
+int result = Math.pow(2, 3);
+```
+
+This causes a compilation error because of
+the conversion from double to int.
+
+#### Correct Usage for Representable Results
+
+```java
+int result = (int) Math.pow(2, 3);
+```
+
+Or:
+
+```java
+long result = (long) Math.pow(2, 3);
+```
+
+Explicit casting does not guarantee that very large
+or imprecise floating-point results are correct.
+
+---
+
+### Learning — XOR vs Exponentiation
+
+```java
+int result = 5 ^ 3;
+```
+
+Output:
+
+```text
+6
+```
+
+The `^` operator performs bitwise XOR.
+
+| Expression | Result |
+|------------|-------:|
+| `5 ^ 3` | 6 |
+| `Math.pow(5, 3)` | 125.0 |
+| `5 * 5 * 5` | 125 |
+
+---
 
 ### Java Integer Limits
 
@@ -1388,6 +2131,22 @@ long number = Math.abs((long) n);
 | short | 16 bits | -32768 | 32767 |
 | int | 32 bits | -2147483648 | 2147483647 |
 | long | 64 bits | -9223372036854775808 | 9223372036854775807 |
+
+### Useful Java Constants
+
+```java
+Integer.MAX_VALUE
+Integer.MIN_VALUE
+
+Long.MAX_VALUE
+Long.MIN_VALUE
+
+Short.MAX_VALUE
+Short.MIN_VALUE
+
+Byte.MAX_VALUE
+Byte.MIN_VALUE
+```
 
 ---
 
@@ -1410,6 +2169,11 @@ long number = Math.abs((long) n);
 | Count frequency | `frequency[digit]++` |
 | Calculate digit sum | `sum += digit` |
 | Calculate digit product | `product *= digit` |
+| Calculate digit power | `power(digit, digitCount)` |
+| Calculate Armstrong sum | `sum += power(digit, digitCount)` |
+| Check full palindrome | `original == reversed` |
+| Check even-length palindrome | `x == reversedHalf` |
+| Check odd-length palindrome | `x == reversedHalf / 10` |
 
 ### Variable Initialization
 
@@ -1419,11 +2183,15 @@ long number = Math.abs((long) n);
 | Product | 1 |
 | Counter | 0 |
 | Reversed number | 0 |
+| Reversed half | 0 |
 | Largest decimal digit | 0 |
 | Smallest decimal digit | 9 |
 | Maximum integer search | Integer.MIN_VALUE |
 | Minimum integer search | Integer.MAX_VALUE |
 | Frequency array | new int[10] |
+| Power calculation | 1L |
+| Armstrong sum | 0L |
+| Digit power cache | new long[10] |
 
 ### Standard Digit Traversal Template
 
@@ -1472,6 +2240,21 @@ while (n != 0) {
 | Process positive integers | while (n > 0) |
 | Process zero at least once | do-while |
 | Process positive and negative integers | while (n != 0) |
+| Reverse approximately half the digits | while (x > reversedHalf) |
+| Repeat an operation a known number of times | for loop |
+
+### Important Optimization Techniques
+
+| Technique | Application |
+|-----------|-------------|
+| Early Termination | Stop once the answer is guaranteed |
+| Loop Fusion | Calculate multiple results in one traversal |
+| Direct Addressing | Use values as array indices |
+| Half Reversal | Check palindrome using fewer digits |
+| Precomputation | Calculate reusable values in advance |
+| Memoization | Store results of repeated calculations |
+| Mathematical Identity | Initialize variables correctly |
+| Constraint Analysis | Choose suitable data types and algorithms |
 
 ### Complexity Summary
 
@@ -1488,8 +2271,14 @@ while (n != 0) {
 | Frequency of a Digit | O(log n) | O(1) |
 | Frequency of All Digits | O(log n) | O(1) |
 | Reverse a Number | O(log n) | O(1) |
+| Palindrome - Full Reversal | O(log n) | O(1) |
+| Palindrome - Half Reversal | O(log n) | O(1) |
+| Armstrong - Math.pow() | O(log n) | O(1) |
+| Armstrong - Custom Power | O((log n)²) | O(1) |
+| Armstrong - Cached Powers | O(log n) | O(1) |
 
-The table describes worst-case complexity for positive n.
+The table describes worst-case complexity for positive n
+under the standard fixed-cost arithmetic model.
 
 ---
 
@@ -1507,6 +2296,11 @@ The table describes worst-case complexity for positive n.
 - Prefer readable code over unnecessary shortcuts.
 - Keep related approaches in the same Java file.
 - Separate problem-solving logic from test cases.
+- Extract reusable logic into helper methods.
+- Avoid unnecessary type casting.
+- Choose appropriate data types for intermediate calculations.
+- Test helper methods independently.
+- Identify repeated calculations.
 
 ### Naming Improvements
 
@@ -1520,6 +2314,10 @@ The table describes worst-case complexity for positive n.
 | temp2 | smallest |
 | rev | reversedNumber |
 | freq | frequency |
+| pow | digitCount |
+| armstrongNum | armstrongSum |
+| isPalindrome2 | isPalindromeOptimized |
+| isArmstrong2 | isArmstrongCustom |
 
 ### Standard Documentation Template
 
@@ -1574,7 +2372,7 @@ implementation before committing the solution.
 
 ## 8. Problem-Solving Checklist
 
-Before submitting any solution, ask yourself:
+Before submitting any solution, I use the following checklist.
 
 ### Understanding the Problem
 
@@ -1590,6 +2388,8 @@ Before submitting any solution, ask yourself:
 - [ ] Have I selected the appropriate data structure?
 - [ ] Have I initialized variables correctly?
 - [ ] Have I considered integer overflow?
+- [ ] Have I checked intermediate calculations?
+- [ ] Have I selected suitable return types?
 
 ### Optimization
 
@@ -1597,6 +2397,10 @@ Before submitting any solution, ask yourself:
 - [ ] Can I solve the problem in a single traversal?
 - [ ] Can I apply early termination?
 - [ ] Can I reduce auxiliary memory usage?
+- [ ] Can I avoid repeated calculations?
+- [ ] Can I use precomputation?
+- [ ] Can I reuse previously calculated results?
+- [ ] Can I solve the problem by processing only part of the input?
 
 ### Testing
 
@@ -1607,12 +2411,17 @@ Before submitting any solution, ask yourself:
 - [ ] Have I tested repeated values?
 - [ ] Have I tested special cases?
 - [ ] Have I performed a manual dry run?
+- [ ] Have I tested helper methods independently?
+- [ ] Have I checked potential overflow cases?
 
 ### Complexity Analysis
 
 - [ ] Have I analyzed time complexity?
 - [ ] Have I analyzed auxiliary space complexity?
 - [ ] Have I considered recursive call stack memory?
+- [ ] Have I analyzed function calls inside loops?
+- [ ] Have I considered the cost of built-in methods?
+- [ ] Have I simplified the complexity expression?
 - [ ] Can I justify my complexity analysis?
 
 ### Interview Preparation
@@ -1622,14 +2431,18 @@ Before submitting any solution, ask yourself:
 - [ ] Can I discuss alternative approaches?
 - [ ] Can I explain the trade-offs?
 - [ ] Can I answer follow-up questions?
+- [ ] Can I explain the importance of input constraints?
+- [ ] Can I justify my choice of data types?
 
 ### GitHub Documentation
 
 - [ ] Have I documented the solution?
 - [ ] Have I used meaningful variable names?
 - [ ] Have I removed unnecessary comments?
+- [ ] Have I updated README.md?
 - [ ] Have I updated PROGRESS.md?
 - [ ] Have I documented new mistakes?
+- [ ] Have I updated the solution index?
 - [ ] Have I written a meaningful commit message?
 
 ---
@@ -1647,7 +2460,11 @@ Before submitting any solution, ask yourself:
 - Recognize opportunities for early termination.
 - Choose appropriate data types.
 - Understand the mathematical properties behind an algorithm.
+- Consider intermediate calculations during overflow analysis.
+- Analyze the cost of helper methods.
+- Reuse previously calculated results when beneficial.
 - Practice explaining solutions in simple language.
+- Document mistakes immediately after understanding them.
 
 ### Personal Mistake Summary
 
@@ -1667,22 +2484,30 @@ Before submitting any solution, ask yourself:
 | 12 | Incorrect fixed-array space analysis | Fixed-size arrays require O(1) space |
 | 13 | Redundant zero check in do-while | Understand loop execution order |
 | 14 | Using Math.abs() alone for reversal | Preserve the sign and consider overflow |
+| 15 | Assuming positive numbers ending in zero can be palindromes | Reject positive trailing-zero inputs |
+| 16 | Ignoring overflow during integer reversal | Use long or half reversal |
+| 17 | Assuming complete reversal is necessary | Compare two halves |
+| 18 | Using int for accumulated digit powers | Use long for the running sum |
+| 19 | Returning long while calculating in int | Use long for intermediate arithmetic |
+| 20 | Unnecessary explicit casting | Check the method return type |
 
 ---
 
 ## Solution Index
 
-| # | Problem | Solution |
-|---|---------|----------|
-| 01 | Count Digits | [Java](../01-Mathematics/CountDigits.java) |
-| 02 | Sum of Digits | [Java](../01-Mathematics/SumOfDigits.java) |
-| 03 | Product of Digits | [Java](../01-Mathematics/ProductOfDigits.java) |
-| 04 | Subtract Product and Sum | [Java](../01-Mathematics/SubtractProductAndSum.java) |
-| 05 | Count Even and Odd Digits | [Java](../01-Mathematics/CountEvenOddDigits.java) |
-| 06 | Largest and Smallest Digit | [Java](../01-Mathematics/LargestSmallestDigit.java) |
-| 07 | Frequency of a Digit | [Java](../01-Mathematics/DigitFrequency.java) |
-| 08 | Frequency of All Digits | [Java](../01-Mathematics/DigitFrequency.java) |
-| 09 | Reverse a Number | [Java](../01-Mathematics/ReverseNumber.java) |
+| # | Problem | Difficulty | Solution |
+|---|---------|------------|----------|
+| 01 | Count Digits | 🟢 Easy | [Java](../01-Mathematics/CountDigits.java) |
+| 02 | Sum of Digits | 🟢 Easy | [Java](../01-Mathematics/SumOfDigits.java) |
+| 03 | Product of Digits | 🟢 Easy | [Java](../01-Mathematics/ProductOfDigits.java) |
+| 04 | Subtract Product and Sum — LC 1281 | 🟢 Easy | [Java](../01-Mathematics/SubtractProductAndSum.java) |
+| 05 | Count Even and Odd Digits | 🟢 Easy | [Java](../01-Mathematics/CountEvenOddDigits.java) |
+| 06 | Largest and Smallest Digit | 🟢 Easy | [Java](../01-Mathematics/LargestSmallestDigit.java) |
+| 07 | Frequency of a Digit | 🟢 Easy | [Java](../01-Mathematics/DigitFrequency.java) |
+| 08 | Frequency of All Digits | 🟢 Easy | [Java](../01-Mathematics/DigitFrequency.java) |
+| 09 | Reverse a Number | 🟢 Easy | [Java](../01-Mathematics/ReverseNumber.java) |
+| 10 | Palindrome Number — LC 9 | 🟢 Easy | [Java](../01-Mathematics/PalindromeNumber.java) |
+| 11 | Armstrong Number | 🟢 Easy | [Java](../01-Mathematics/ArmstrongNumber.java) |
 
 ---
 
