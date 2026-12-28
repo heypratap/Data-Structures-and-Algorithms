@@ -6,21 +6,23 @@
 - Goal: SDE-1 Interview Preparation
 - Current Topic: Mathematics
 
+**28 December 2026** · 13/450 solved (2.89%) · 437 remaining
+
 ## 1. Overall Statistics
 
 | Difficulty | Target | Solved |
-|------------|--------|--------|
-| Easy       | 150    | 11     |
-| Medium     | 220    | 1      |
-| Hard       | 80     | 0      |
-| Total      | 450    | 12     |
+|---|---:|---:|
+| Easy | 150 | 12 |
+| Medium | 220 | 1 |
+| Hard | 80 | 0 |
+| Total | 450 | 13 |
 
 ## 2. Topic-wise Progress
 
 | Topic | Solved | Status |
-|-------|--------|--------|
+|---|---:|---|
 | Time & Space Complexity | — | ✅ Completed |
-| Mathematics | 12 | 🟡 In Progress |
+| Mathematics | 13 | 🟡 In Progress |
 | Patterns | 0 | ⬜ Pending |
 | Recursion | 0 | ⬜ Pending |
 | Bit Manipulation | 0 | ⬜ Pending |
@@ -51,60 +53,44 @@
 ### December 2026
 
 | Date | Topic | What I Learned |
-|------|-------|----------------|
-| 14 Dec | Foundations | Time and Space Complexity |
-| 17 Dec | Mathematics | Digit extraction, removal and manipulation |
-| 18 Dec | Mathematics | Counting digits using while and do-while loops |
-| 18 Dec | Mathematics | Sum of digits using iteration and recursion |
-| 18 Dec | Recursion | Base cases, recursive calls and stack unwinding |
-| 20 Dec | Mathematics | Product of digits and multiplicative identity |
-| 20 Dec | Optimization | Early termination and single traversal |
-| 20 Dec | Mathematics | Solved LeetCode 1281 using loop fusion |
-| 20 Dec | Mathematics | Counting even and odd digits |
-| 20 Dec | Bit Manipulation | Checking parity using bitwise AND |
-| 21 Dec | Mathematics | Finding largest and smallest digits |
-| 21 Dec | Optimization | Minimum and maximum initialization |
-| 21 Dec | Mathematics | Counting the frequency of a given digit |
-| 21 Dec | Arrays | Introduction to frequency arrays |
-| 21 Dec | Space Complexity | Fixed-size arrays and constant space |
-| 21 Dec | Mathematics | Counting all digit frequencies |
-| 21 Dec | Arrays | Direct addressing and frequency lookup |
-| 22 Dec | Mathematics | Reversing numbers using arithmetic operations |
-| 22 Dec | Mathematics | Number reconstruction and trailing zeros |
-| 22 Dec | Java | Signed remainder and negative number reversal |
-| 22 Dec | Data Types | Integer overflow analysis |
-| 24 Dec | Mathematics | Solved LeetCode 9 using full reversal |
-| 24 Dec | Optimization | Half reversal for palindrome checking |
-| 24 Dec | Mathematics | Handling odd and even digit counts |
-| 24 Dec | Java | Preventing integer overflow during reversal |
-| 25 Dec | Mathematics | Armstrong numbers and exponentiation |
-| 25 Dec | Java | Math.pow() and explicit type casting |
-| 25 Dec | Mathematics | Custom power function |
-| 25 Dec | Time Complexity | Analyzing function calls inside loops |
-| 25 Dec | Optimization | Early termination using running sums |
-| 25 Dec | Optimization | Introduction to precomputation and memoization |
-| 25 Dec | Java | Intermediate arithmetic overflow |
-| 26 Dec | Mathematics | Solved LeetCode 7 using signed integer reversal |
-| 26 Dec | Java | Overflow prevention without using long |
-| 26 Dec | Java | Understanding Integer.MAX_VALUE and Integer.MIN_VALUE |
-| 26 Dec | Optimization | Validating arithmetic before multiplication |
+|---|---|---|
+| 14 Dec | Foundations | Time and space complexity |
+| 17 Dec | Mathematics | Extracting, removing and appending digits |
+| 18 Dec | Mathematics | Counting digits with while and do-while loops |
+| 18 Dec | Recursion | Iterative and recursive sums, base cases and stack unwinding |
+| 20 Dec | Mathematics | Digit products, multiplicative identity and early termination |
+| 20 Dec | Optimization | Loop fusion in LeetCode 1281 |
+| 20 Dec | Bit manipulation | Counting even and odd digits with remainder or bitwise AND |
+| 21 Dec | Mathematics | Minimum and maximum initialization and early termination |
+| 21 Dec | Arrays | Counting one digit and all digits using direct addressing |
+| 21 Dec | Space complexity | Fixed-size arrays and constant-time frequency lookup |
+| 22 Dec | Mathematics | Reversing numbers, handling trailing zeros and signed remainders |
+| 22 Dec | Java | Checking integer limits against input constraints |
+| 24 Dec | Mathematics | Full and half reversal for even- and odd-length palindromes |
+| 24 Dec | Java | Avoiding overflow when reversing an int |
+| 25 Dec | Mathematics | Armstrong numbers, Math.pow(), casting and custom powers |
+| 25 Dec | Optimization | Early exit for non-negative sums, precomputation and memoization |
+| 25 Dec | Complexity | Counting helper calls inside loops and checking intermediate arithmetic |
+| 26 Dec | Mathematics | Reversed a signed integer using int only and checked both limits before appending each digit |
+| 28 Dec | Mathematics | Printed divisors in one pass and by factor pairs. Used a backward pass to print larger factors in order and skipped duplicate square roots. |
 
 ## 4. Problem Solving Tracker
 
 | # | Date | Problem | Difficulty | Approach | Status |
-|---|------|---------|------------|----------|--------|
-| 01 | 18 Dec 2026 | [Count Digits](./01-Mathematics/CountDigits.java) | Easy | While and Do-While | 🟢 |
-| 02 | 18 Dec 2026 | [Sum of Digits](./01-Mathematics/SumOfDigits.java) | Easy | Iteration and Recursion | 🟢 |
-| 03 | 20 Dec 2026 | [Product of Digits](./01-Mathematics/ProductOfDigits.java) | Easy | Iteration and Recursion | 🟢 |
-| 04 | 20 Dec 2026 | [Subtract Product and Sum (LC 1281)](./01-Mathematics/SubtractProductAndSum.java) | Easy | Single Traversal | 🟢 |
-| 05 | 20 Dec 2026 | [Count Even and Odd Digits](./01-Mathematics/CountEvenOddDigits.java) | Easy | Digit Extraction and Parity Check | 🟢 |
-| 06 | 21 Dec 2026 | [Largest and Smallest Digit](./01-Mathematics/LargestSmallestDigit.java) | Easy | Minimum and Maximum Tracking | 🟢 |
-| 07 | 21 Dec 2026 | [Frequency of a Digit](./01-Mathematics/DigitFrequency.java) | Easy | Digit Extraction and Counting | 🟢 |
-| 08 | 21 Dec 2026 | [Frequency of All Digits](./01-Mathematics/DigitFrequency.java) | Easy | Frequency Array | 🟠 |
-| 09 | 22 Dec 2026 | [Reverse a Number](./01-Mathematics/ReverseNumber.java) | Easy | Number Reconstruction | 🟢 |
-| 10 | 24 Dec 2026 | [Palindrome Number (LC 9)](./01-Mathematics/PalindromeNumber.java) | Easy | Full Reversal | 🟢 |
-| 11 | 25 Dec 2026 | [Armstrong Number](./01-Mathematics/ArmstrongNumber.java) | Easy | Math.pow() and Custom Exponentiation | 🟢 |
-| 12 | 26 Dec 2026 | [Reverse Integer (LC 7)](./01-Mathematics/ReverseInteger.java) | Medium | Digit Reversal with Overflow Prevention | 🟢 |
+|---|---|---|---|---|---|
+| 01 | 18 Dec 2026 | [Count Digits](./01-Mathematics/CountDigits.java) | Easy | While and do-while | 🟢 |
+| 02 | 18 Dec 2026 | [Sum of Digits](./01-Mathematics/SumOfDigits.java) | Easy | Iteration and recursion | 🟢 |
+| 03 | 20 Dec 2026 | [Product of Digits](./01-Mathematics/ProductOfDigits.java) | Easy | Iteration and recursion | 🟢 |
+| 04 | 20 Dec 2026 | [Subtract Product and Sum (LC 1281)](./01-Mathematics/SubtractProductAndSum.java) | Easy | Single traversal | 🟢 |
+| 05 | 20 Dec 2026 | [Count Even and Odd Digits](./01-Mathematics/CountEvenOddDigits.java) | Easy | Digit parity | 🟢 |
+| 06 | 21 Dec 2026 | [Largest and Smallest Digit](./01-Mathematics/LargestSmallestDigit.java) | Easy | Min-max tracking | 🟢 |
+| 07 | 21 Dec 2026 | [Frequency of a Digit](./01-Mathematics/DigitFrequency.java) | Easy | Counting matches | 🟢 |
+| 08 | 21 Dec 2026 | [Frequency of All Digits](./01-Mathematics/DigitFrequency.java) | Easy | Frequency array | 🟠 |
+| 09 | 22 Dec 2026 | [Reverse a Number](./01-Mathematics/ReverseNumber.java) | Easy | Digit reconstruction | 🟢 |
+| 10 | 24 Dec 2026 | [Palindrome Number (LC 9)](./01-Mathematics/PalindromeNumber.java) | Easy | Full reversal | 🟢 |
+| 11 | 25 Dec 2026 | [Armstrong Number](./01-Mathematics/ArmstrongNumber.java) | Easy | Math.pow() and custom powers | 🟢 |
+| 12 | 26 Dec 2026 | [Reverse Integer (LC 7)](./01-Mathematics/ReverseInteger.java) | Medium | Signed reversal with overflow checks | 🟢 |
+| 13 | 28 Dec 2026 | [Print All Divisors](./01-Mathematics/PrintDivisors.java) | Easy | Full range, half range and factor pairs in both discovery and ascending order | 🟠 |
 
 ### Status Guide
 
@@ -115,139 +101,76 @@
 
 ## 5. Mistakes and Learnings
 
-### Time Complexity
+[Full examples, dry runs and corrections](./Notes/Mistakes.md)
 
-- Always analyze loop initialization, condition and update.
-- A single loop can have logarithmic complexity.
-- An infinite loop does not necessarily consume increasing memory.
-- Repeated division by 10 results in logarithmic time complexity.
-- Sequential loop complexities are added.
-- Include the complexity of functions called inside loops.
-- Calling an O(d) function d times results in O(d²) complexity.
-- Early termination may improve actual performance without changing worst-case complexity.
+### Time and Space Complexity
 
-### Space Complexity
-
-- Include recursive call stack memory.
-- Fixed-size arrays require O(1) space.
-- Arrays of length n require O(n) space.
-- Iterative digit traversal requires O(1) auxiliary space.
-- Recursive digit traversal requires O(log n) auxiliary space.
-- O(10), O(26) and O(256) simplify to O(1).
+- Trace initialization, condition, update and loop body. Repeated division by 10 takes one step per digit.
+- Add sequential costs and count the cost of each helper call inside a loop.
+- Savings by a constant factor can improve speed while leaving Big O unchanged.
+- A fixed ten-element array uses O(1) space. An array of length n uses O(n).
+- Count active stack frames. Recursive digit traversal uses O(d) stack space for d digits.
+- An infinite loop can reuse the same variables indefinitely.
 
 ### Mathematics
 
-- `n % 10` extracts the last digit.
-- `n / 10` removes the last digit.
-- `n * 10 + digit` appends a digit.
-- Zero is a single-digit even number.
-- Initialize the sum with 0.
-- Initialize the product with 1.
-- A do-while loop executes at least once.
-- A positive integer has floor(log10(n)) + 1 digits.
-- Initialize minimum and maximum values according to constraints.
-- Decimal digits lie between 0 and 9.
-- Counting occurrences generally requires complete traversal.
-- Searching for existence allows early termination.
-- Multiplication by 10 shifts decimal digits to the left.
-- Trailing zeros disappear during integer reversal.
+- `n % 10` extracts the last digit, `n / 10` removes it and `n * 10 + digit` appends a digit when the result fits.
+- Zero is one even digit. A do-while loop processes it once.
+- Start sums at 0 and products at 1. For positive n the digit count is floor(log₁₀(n)) + 1.
+- For decimal digits, initialize the maximum to 0 and minimum to 9. Stop once both 9 and 0 appear.
+- Counting occurrences usually needs every digit. An existence check can stop at the first match.
+- A zero digit fixes the product, but the remaining digits still affect the sum.
 
 ### Palindrome Numbers
 
-- Preserve the original number during full reversal.
-- Negative integers cannot be palindromes.
-- Positive integers ending in zero cannot be palindromes.
-- Zero is a palindrome.
-- Half reversal prevents integer overflow for int inputs.
-- Ignore the middle digit when comparing odd-length palindromes.
+- Preserve the original for full reversal. Reject negative integers and positive integers ending in zero.
+- Zero and all positive single digits are palindromes.
+- Half reversal avoids overflow. Drop the middle digit for odd lengths. Both methods take O(d) time.
 
 ### Armstrong Numbers and Exponentiation
 
-- An Armstrong number equals the sum of its digits raised to its digit count.
-- Every non-negative single-digit number is an Armstrong number.
-- Count digits before calculating powers.
-- Initialize the power calculation with 1.
-- Use long for intermediate calculations when required.
-- Terminate early if the running sum exceeds the original number.
-- Repeated multiplication requires O(exponent) time.
-- Precomputation calculates reusable values in advance.
-- Memoization stores previously calculated results.
-- Cached digit powers can reduce repeated calculations.
+- Raise each digit to the number of digits. All single-digit non-negative integers qualify.
+- Start repeated multiplication at 1L and accumulate in long. Stop if the non-negative sum exceeds the input.
+- Repeated multiplication for d digits can cost O(d²). Cache powers for each digit at the same exponent to reduce this to O(d).
+- Precomputation calculates values in advance. Memoization stores results on first use.
+
+### Divisors
+
+- [x] Print directly with a full or half-range scan in O(n) time and O(1) auxiliary space.
+- [x] Print factor pairs in O(√n) time and O(1) auxiliary space. Skip the second factor if both factors match.
+- [x] Print the same divisors in ascending order in O(√n) time and O(1) auxiliary space.
 
 ### Frequency Arrays
 
-- Use values as indices when the range is small and known.
-- A frequency array of size 10 stores decimal digit frequencies.
-- Java initializes integer array elements to zero.
-- `frequency[digit]++` increments the occurrence count.
-- Frequency lookup requires O(1) time.
-- Direct addressing uses values as array indices.
-- Fixed-size arrays can cache digit powers.
+- Java initializes int arrays to zero. For non-negative n, `frequency[n % 10]++` uses a valid index in a ten-element array.
+- Direct addressing gives O(1) lookup. Check the range before using a value as an index.
 
-### Integer Overflow and Underflow
+### Recursion and Bit Manipulation
 
-- Integer.MAX_VALUE is 2147483647.
-- Integer.MIN_VALUE is -2147483648.
-- Integer.MAX_VALUE / 10 equals 214748364.
-- Integer.MIN_VALUE / 10 equals -214748364.
-- Integer.MAX_VALUE % 10 equals 7.
-- Integer.MIN_VALUE % 10 equals -8.
-- Check overflow before multiplication and addition.
-- Handle positive and negative boundaries separately.
-- Intermediate calculations may overflow even when inputs are valid.
-- Signed integer reversal can be performed without using long.
-- Java integer overflow wraps around silently.
+- Choose a base case that preserves the operation. Make progress on every call to avoid StackOverflowError.
+- Trace pending operations as calls return. Multiplication evaluates both operands even when the first is zero.
+- `(n & 1) == 0` checks even parity. The ^ operator performs XOR.
 
-### Recursion
+### Java and Integer Overflow
 
-- Every recursive solution requires a terminating base case.
-- Each recursive call must progress towards the base case.
-- Missing termination can cause StackOverflowError.
-- Understand how stack unwinding produces the final result.
-- Choose the base case according to the mathematical operation.
-
-### Bit Manipulation
-
-- `(n & 1) == 0` checks whether a number is even.
-- `(n & 1) == 1` checks whether a number is odd.
-- The least significant bit determines integer parity.
-- The ^ operator performs bitwise XOR.
-
-### Java Specific Learnings
-
-- Integer division truncates towards zero.
-- A non-zero remainder follows the sign of the dividend.
-- Multiplication does not support short-circuit evaluation.
-- Math.abs(Integer.MIN_VALUE) returns Integer.MIN_VALUE.
-- Promote an operand before multiplication to prevent int overflow.
-- Math.pow() returns double.
-- A method's return type does not control intermediate arithmetic.
-- Avoid unnecessary explicit type casting.
-- Using `while (n != 0)` supports signed digit traversal.
+- Division truncates toward zero. A nonzero remainder has the sign of the dividend.
+- `Math.abs(Integer.MIN_VALUE)` stays negative. Signed reversal works directly with `x != 0`.
+- Trailing zeros disappear after reversal. For unrestricted int inputs the reversed value may overflow.
+- Check the prefix against MAX_VALUE / 10 and MIN_VALUE / 10 before multiplying. At equality, compare the digit with 7 or -8.
+- When long is allowed, widen before multiplication. A long return type cannot fix an int overflow inside a helper.
+- Math.pow() returns double. Use casts only when needed and check the target range.
 
 ### Problem-Solving Improvements
 
-- Avoid redundant conditions.
-- Use descriptive variable and method names.
-- Consider edge cases before implementation.
-- Analyze time and space complexity.
-- Explore alternative approaches.
-- Apply early termination whenever appropriate.
-- Document every approach separately.
-- Test helper methods independently.
-- Identify repeated calculations.
-- Recheck constraints for every new problem.
-- Validate arithmetic before executing potentially unsafe operations.
-
-[View Detailed Mistakes and Learnings](./Notes/Mistakes.md)
+- Recheck constraints and test helper methods independently.
+- Use descriptive names, remove redundant checks and document complexity for every approach.
+- Distinguish special inputs from opportunities to stop early. Stop only when remaining data cannot affect the answer.
 
 ## 6. Milestones
 
 - [x] Solve 10 problems
-- [x] Solve first medium-level problem
 - [ ] Solve 25 problems
 - [ ] Solve 50 problems
-- [ ] Solve 75 problems
 - [ ] Solve 100 problems
 - [ ] Solve 150 problems
 - [ ] Solve 200 problems

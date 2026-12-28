@@ -7,7 +7,7 @@
 ![Java](https://img.shields.io/badge/Language-Java-orange?style=for-the-badge)
 ![DSA](https://img.shields.io/badge/Focus-DSA-blue?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-In_Progress-green?style=for-the-badge)
-![Progress](https://img.shields.io/badge/Solved-11%2F450-brightgreen?style=for-the-badge)
+![Progress](https://img.shields.io/badge/Solved-13%2F450-brightgreen?style=for-the-badge)
 ![GitHub stars](https://img.shields.io/github/stars/heypratap/Data-Structures-and-Algorithms?style=flat-square)
 ![GitHub forks](https://img.shields.io/github/forks/heypratap/Data-Structures-and-Algorithms?style=flat-square)
 ![GitHub last commit](https://img.shields.io/github/last-commit/heypratap/Data-Structures-and-Algorithms?style=flat-square)
@@ -21,24 +21,9 @@
 
 ## 📖 About This Repository
 
-Hi, I'm Pratap, a developer learning Data Structures and
-Algorithms using Java and preparing for software engineering
-interviews.
+I'm Pratap Yadav. I'm solving **450 DSA problems in Java** to prepare for SDE-1 interviews. I share the code, the test cases that caught mistakes, and how I explain each solution.
 
-I started this repository to document my entire DSA journey,
-from fundamental concepts to advanced problem-solving techniques.
-
-Here, I share the problems I solve, the approaches I explore,
-the mistakes I make and the lessons I learn along the way.
-
-My goal is to solve 450 problems while developing a strong
-understanding of algorithms, data structures and problem-solving.
-
-I'm building this repository in public so that other students
-and developers can learn alongside me.
-
-> Every problem I solve teaches me something.
-> Every mistake I document gives me something to improve.
+I've solved **13 problems**, including my first Medium, [Reverse Integer](./01-Mathematics/ReverseInteger.java). My latest solution [prints divisors in ascending order](./01-Mathematics/PrintDivisors.java) in O(√n) time and O(1) auxiliary space. Next up is counting divisors.
 
 ---
 
@@ -61,25 +46,26 @@ and developers can learn alongside me.
 | Metric | Progress |
 |--------|----------|
 | Started | 14 December 2026 |
+| Last Updated | 28 December 2026 |
 | Target | 450 Problems |
-| Problems Solved | 10 |
-| Remaining Problems | 440 |
-| Solved Independently | 9 |
-| Solved with Hints | 1 |
-| Mistakes Documented | 17 |
-| LeetCode Problems Practiced | 2 |
+| Problems Solved | 13 |
+| Remaining Problems | 437 |
+| Solved Independently | 11 |
+| Solved with Hints | 2 |
+| Mistakes Documented | 22 |
+| LeetCode Problems Practiced | 3 |
 | Current Topic | Mathematics |
-| Next Milestone | 25 Problems |
-| Overall Progress | 2.22% |
+| Next Milestone | 25 Problems (12 to go) |
+| Overall Progress | 2.89% |
 
 ### Difficulty Breakdown
 
 | Difficulty | Target | Solved | Remaining |
 |------------|-------:|-------:|----------:|
-| 🟢 Easy | 150 | 10 | 140 |
-| 🟡 Medium | 220 | 0 | 220 |
+| 🟢 Easy | 150 | 12 | 138 |
+| 🟡 Medium | 220 | 1 | 219 |
 | 🔴 Hard | 80 | 0 | 80 |
-| **Total** | **450** | **10** | **440** |
+| **Total** | **450** | **13** | **437** |
 
 [View Complete Progress Tracker →](./PROGRESS.md)
 
@@ -90,7 +76,7 @@ and developers can learn alongside me.
 | # | Topic | Solved | Status |
 |---|-------|-------:|--------|
 | 00 | Foundations | — | ✅ Completed |
-| 01 | [Mathematics](./01-Mathematics/) | 10 | 🟡 In Progress |
+| 01 | [Mathematics](./01-Mathematics/) | 13 | 🟡 In Progress |
 | 02 | Patterns | 0 | ⬜ Pending |
 | 03 | Recursion | 0 | ⬜ Pending |
 | 04 | Bit Manipulation | 0 | ⬜ Pending |
@@ -120,7 +106,7 @@ and developers can learn alongside me.
 
 ## ✅ Solved Problems
 
-### 01. Mathematics and Digit Manipulation
+### 01. Mathematics and Number Theory
 
 | # | Problem | Difficulty | Approach | Solution |
 |---|---------|------------|----------|----------|
@@ -135,6 +121,11 @@ and developers can learn alongside me.
 | 09 | Reverse a Number | 🟢 Easy | Number Reconstruction | [Java](./01-Mathematics/ReverseNumber.java) |
 | 10 | [Palindrome Number — LC 9](https://leetcode.com/problems/palindrome-number/) | 🟢 Easy | Full and Half Reversal | [Java](./01-Mathematics/PalindromeNumber.java) |
 | 11 | Armstrong Number | 🟢 Easy | Math.pow(), Custom Power and Memoization | [Java](./01-Mathematics/ArmstrongNumber.java) |
+| 12 | [Reverse Integer — LC 7](https://leetcode.com/problems/reverse-integer/) | 🟡 Medium | Signed digit extraction and overflow checks | [Java](./01-Mathematics/ReverseInteger.java) |
+| 13 | Print All Divisors | 🟢 Easy | Full range, half range, factor pairs and sorted two-pass traversal | [Java](./01-Mathematics/PrintDivisors.java) |
+
+Both frequency problems share one Java file. The two reversal problems have different input ranges and overflow requirements.
+
 ---
 
 ## 🧠 Problem-Solving Approach
@@ -198,8 +189,9 @@ flowchart TD
 - [x] Number Reconstruction
 - [x] Palindrome Numbers
 - [x] Armstrong Numbers
-- [ ] Reverse Integer with Overflow Handling
-- [ ] Divisors of a Number
+- [x] Reverse Integer with Overflow Handling
+- [x] Print All Divisors
+- [ ] Count Divisors
 - [ ] Prime Numbers
 - [ ] Sieve of Eratosthenes
 - [ ] GCD and Euclidean Algorithm
@@ -231,7 +223,7 @@ Whenever I make a mistake, misunderstand a concept or
 discover a better approach, I document it along with
 its correction and reasoning.
 
-So far, I have documented **17 mistakes across 10 problems.**
+So far, I have documented **22 mistakes while solving 13 problems.**
 
 ### Some Important Lessons
 
@@ -251,11 +243,34 @@ So far, I have documented **17 mistakes across 10 problems.**
 Each documented mistake includes relevant code examples,
 corrections, explanations and important observations.
 
-[Explore All 17 Mistakes and Learnings →](./Notes/Mistakes.md)
+[Explore All 22 Mistakes and Learnings →](./Notes/Mistakes.md)
 
 ---
 
 ## 🔍 Featured Learning
+
+### How can I print divisors in order without sorting?
+
+For 36, the first pass prints `1 2 3 4 6`. The second pass visits the small factors in reverse order and prints their partners, `9 12 18 36`. I skip the second 6 because the first pass already printed it.
+
+[See the four approaches](./Notes/Mistakes.md#print-divisors)
+
+### How can I reverse an integer without overflowing?
+
+My first Medium problem was [Reverse Integer](./01-Mathematics/ReverseInteger.java). The challenge was deciding whether the next digit would fit **before** multiplying the running result by 10.
+
+For input `1534236469`, the first nine digits I extract build `964632435`. That already exceeds `Integer.MAX_VALUE / 10`, so I return `0` before appending the final digit.
+
+| Input | Output | What it tests |
+|---:|---:|---|
+| -120 | -21 | Signed digits and trailing zeros |
+| 1463847412 | 2147483641 | A valid result close to the upper limit |
+| 1534236469 | 0 | Positive overflow |
+| -2147483648 | 0 | Negative overflow |
+
+The loop removes one digit at a time. For d digits, it takes O(d) time and O(1) extra space.
+
+[See both overflow checks and the dry run](./Notes/Mistakes.md#reverse-integer)
 
 ### Can we check a palindrome without reversing the entire number?
 
@@ -329,7 +344,10 @@ Data-Structures-and-Algorithms/
 │   ├── LargestSmallestDigit.java
 │   ├── DigitFrequency.java
 │   ├── ReverseNumber.java
-│   └── PalindromeNumber.java
+│   ├── PalindromeNumber.java
+│   ├── ArmstrongNumber.java
+│   ├── ReverseInteger.java
+│   └── PrintDivisors.java
 │
 ├── Notes/
 │   └── Mistakes.md
@@ -345,7 +363,7 @@ New folders will be added as I progress through each topic.
 
 ## 📄 Solution Structure
 
-Each solution aims to include:
+I aim to document the following for each solution.
 
 - Problem statement
 - Problem source and link
@@ -385,6 +403,7 @@ Each solution aims to include:
 | Milestone | Status | Completion Date |
 |-----------|--------|-----------------|
 | Solve 10 Problems | ✅ Completed | 24 December 2026 |
+| Solve my first Medium problem | ✅ Completed | 26 December 2026 |
 | Solve 25 Problems | 🟡 In Progress | — |
 | Solve 50 Problems | ⬜ Pending | — |
 | Solve 100 Problems | ⬜ Pending | — |
@@ -470,7 +489,7 @@ java CountDigits
 I maintain a separate progress tracker to record my
 learning journey, solved problems and milestones.
 
-It includes:
+I use the tracker to record the following.
 
 - Overall problem statistics
 - Topic-wise progress
@@ -501,7 +520,7 @@ I'm continuously learning and improving this repository.
 If you discover a better approach, identify a mistake or
 have an interesting optimization, your contributions are welcome.
 
-You can help by:
+Here are a few ways to help.
 
 - Reporting incorrect solutions.
 - Suggesting optimized approaches.
@@ -542,11 +561,8 @@ feel free to follow along and solve these problems with me.
 
 **⭐ Star this repository if you find it helpful.**
 
-10 problems completed. 440 more to go.
+13 problems completed. 437 more to go.
 
 [Follow My Journey](https://github.com/heypratap) • [View Progress](./PROGRESS.md) • [Explore Mistakes](./Notes/Mistakes.md)
 
 </div>
-
-
-

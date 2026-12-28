@@ -6,16 +6,15 @@ concepts to remember during interview preparation.
 
 - Language: Java
 - Started: 14 December 2026
-- Last Updated: 26 December 2026
-- Problems Solved: 12
-- Difficulty: 11 Easy · 1 Medium
-
-- Mistakes Documented: 20
+- Last Updated: 28 December 2026
+- Problems Solved: 13
+- Difficulty: 12 Easy · 1 Medium
+- Mistakes Documented: 22
 - Current Topic: Mathematics
 
 ---
 
-[Latest problem — Reverse Integer](#reverse-integer) · [All solutions](#solution-index)
+[Latest problem — Print All Divisors](#print-divisors) · [All solutions](#solution-index)
 
 ## Table of Contents
 
@@ -1488,6 +1487,54 @@ One iteration removes one digit. For d digits the worst-case time is O(d) and au
 
 ---
 
+<a id="print-divisors"></a>
+
+### Problem 13 — Print All Divisors
+
+[View solution](../01-Mathematics/PrintDivisors.java)
+
+#### Mistake 21 — Storing divisors before printing
+
+I allocated `new int[n]` and then used a second loop to print the stored values. For n = 1,000,000, that array has a million slots for just 49 divisors. Printing each divisor as I find it reduces auxiliary space from O(n) to O(1).
+
+#### Mistake 22 — Printing each divisor on a new line
+
+I used `println` inside the loop. Now I use `System.out.print(i + " ")` for each divisor and call `System.out.println()` once in `main` after each input.
+
+#### Four approaches
+
+| Approach | Time | Auxiliary space | Ascending order |
+|---|---|---|---|
+| Scan 1 through n | O(n) | O(1) | Yes |
+| Scan through n / 2 and print n | O(n) | O(1) | Yes |
+| Print both factors together | O(√n) | O(1) | No guarantee |
+| Print small factors forward and partners backward | O(√n) | O(1) | Yes |
+
+Every pair has a factor at most √n. Otherwise the product would exceed n. In the first pass, `(long) i * i <= n` includes the square root and widens the multiplication before it happens.
+
+For 36, the first pass prints `1 2 3 4 6`. The backward pass starts at 6.
+
+| Candidate | Partner | Action |
+|---:|---:|---|
+| 6 | 6 | Already printed |
+| 5 | — | Skip because 36 % 5 is nonzero |
+| 4 | 9 | Print 9 |
+| 3 | 12 | Print 12 |
+| 2 | 18 | Print 18 |
+| 1 | 36 | Print 36 |
+
+```java
+for (int i = (int) Math.sqrt(n); i >= 1; i--) {
+    if (n % i == 0 && i != n / i) {
+        System.out.print((n / i) + " ");
+    }
+}
+```
+
+The quotient increases as the divisor decreases. The equality check skips the repeated square root, including when n = 1. Both passes together check 2⌊√n⌋ candidates.
+
+---
+
 ## 4. Recursion
 
 ### Learning — Importance of a Base Case
@@ -1926,6 +1973,7 @@ while (n != 0) {
 | Armstrong — repeated multiplication | O((log n)²) | O(1) |
 | Armstrong — cached powers | O(log n) | O(1) |
 | Reverse Integer | O(d) | O(1) |
+| Print All Divisors — sorted pairs | O(√n) | O(1) |
 
 These are worst-case costs. For signed reversal, d counts decimal digits without the sign. Zero has one digit. For positive n, d = ⌊log₁₀ n⌋ + 1.
 
@@ -2123,6 +2171,8 @@ Before submitting any solution, ask yourself:
 | 18 | Storing the Armstrong sum in int | Use a long accumulator |
 | 19 | Multiplying in int inside a long helper | Widen before multiplying |
 | 20 | Casting an existing long to long | Check the helper signature |
+| 21 | Allocating an array just to print divisors | Print directly |
+| 22 | Calling println for every divisor | Print one newline per input |
 
 ---
 
@@ -2142,6 +2192,7 @@ Before submitting any solution, ask yourself:
 | 10 | Palindrome Number (LC 9) | 🟢 Easy | [Java](../01-Mathematics/PalindromeNumber.java) |
 | 11 | Armstrong Number | 🟢 Easy | [Java](../01-Mathematics/ArmstrongNumber.java) |
 | 12 | Reverse Integer (LC 7) | 🟡 Medium | [Java](../01-Mathematics/ReverseInteger.java) |
+| 13 | Print All Divisors | 🟢 Easy | [Java](../01-Mathematics/PrintDivisors.java) |
 
 ---
 
