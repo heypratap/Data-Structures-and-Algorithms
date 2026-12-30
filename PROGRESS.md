@@ -6,23 +6,23 @@
 - Goal: SDE-1 Interview Preparation
 - Current Topic: Mathematics
 
-**28 December 2026** · 13/450 solved (2.89%) · 437 remaining
+**30 December 2026** · 14/450 solved (3.11%) · 436 remaining
 
 ## 1. Overall Statistics
 
 | Difficulty | Target | Solved |
 |---|---:|---:|
-| Easy | 150 | 12 |
+| Easy | 150 | 13 |
 | Medium | 220 | 1 |
 | Hard | 80 | 0 |
-| Total | 450 | 13 |
+| Total | 450 | 14 |
 
 ## 2. Topic-wise Progress
 
 | Topic | Solved | Status |
 |---|---:|---|
 | Time & Space Complexity | — | ✅ Completed |
-| Mathematics | 13 | 🟡 In Progress |
+| Mathematics | 14 | 🟡 In Progress |
 | Patterns | 0 | ⬜ Pending |
 | Recursion | 0 | ⬜ Pending |
 | Bit Manipulation | 0 | ⬜ Pending |
@@ -73,6 +73,7 @@
 | 25 Dec | Complexity | Counting helper calls inside loops and checking intermediate arithmetic |
 | 26 Dec | Mathematics | Reversed a signed integer using int only and checked both limits before appending each digit |
 | 28 Dec | Mathematics | Printed divisors in one pass and by factor pairs. Used a backward pass to print larger factors in order and skipped duplicate square roots. |
+| 30 Dec | Mathematics | Counted divisors with brute force and square-root pairs. Counted a perfect square's root only once. |
 
 ## 4. Problem Solving Tracker
 
@@ -91,6 +92,7 @@
 | 11 | 25 Dec 2026 | [Armstrong Number](./01-Mathematics/ArmstrongNumber.java) | Easy | Math.pow() and custom powers | 🟢 |
 | 12 | 26 Dec 2026 | [Reverse Integer (LC 7)](./01-Mathematics/ReverseInteger.java) | Medium | Signed reversal with overflow checks | 🟢 |
 | 13 | 28 Dec 2026 | [Print All Divisors](./01-Mathematics/PrintDivisors.java) | Easy | Full range, half range and factor pairs in both discovery and ascending order | 🟠 |
+| 14 | 30 Dec 2026 | [Count Divisors](./01-Mathematics/CountDivisors.java) | Easy | Brute force and square-root pairs | 🟢 |
 
 ### Status Guide
 
@@ -139,6 +141,7 @@
 - [x] Print directly with a full or half-range scan in O(n) time and O(1) auxiliary space.
 - [x] Print factor pairs in O(√n) time and O(1) auxiliary space. Skip the second factor if both factors match.
 - [x] Print the same divisors in ascending order in O(√n) time and O(1) auxiliary space.
+- [x] Count divisors with a full scan in O(n) time or square-root pairs in O(√n) time, both with O(1) auxiliary space. Count a perfect square's root once.
 
 ### Frequency Arrays
 

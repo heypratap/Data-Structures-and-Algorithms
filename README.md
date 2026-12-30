@@ -7,7 +7,7 @@
 ![Java](https://img.shields.io/badge/Language-Java-orange?style=for-the-badge)
 ![DSA](https://img.shields.io/badge/Focus-DSA-blue?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-In_Progress-green?style=for-the-badge)
-![Progress](https://img.shields.io/badge/Solved-13%2F450-brightgreen?style=for-the-badge)
+![Progress](https://img.shields.io/badge/Solved-14%2F450-brightgreen?style=for-the-badge)
 ![GitHub stars](https://img.shields.io/github/stars/heypratap/Data-Structures-and-Algorithms?style=flat-square)
 ![GitHub forks](https://img.shields.io/github/forks/heypratap/Data-Structures-and-Algorithms?style=flat-square)
 ![GitHub last commit](https://img.shields.io/github/last-commit/heypratap/Data-Structures-and-Algorithms?style=flat-square)
@@ -23,7 +23,7 @@
 
 I'm Pratap Yadav. I'm solving **450 DSA problems in Java** to prepare for SDE-1 interviews. I share the code, the test cases that caught mistakes, and how I explain each solution.
 
-I've solved **13 problems**, including my first Medium, [Reverse Integer](./01-Mathematics/ReverseInteger.java). My latest solution [prints divisors in ascending order](./01-Mathematics/PrintDivisors.java) in O(√n) time and O(1) auxiliary space. Next up is counting divisors.
+I've solved **14 problems**, including my first Medium, [Reverse Integer](./01-Mathematics/ReverseInteger.java). My latest solution [counts divisors](./01-Mathematics/CountDivisors.java) with square-root pairs in O(√n) time and O(1) auxiliary space. Next up is prime numbers.
 
 ---
 
@@ -46,26 +46,26 @@ I've solved **13 problems**, including my first Medium, [Reverse Integer](./01-M
 | Metric | Progress |
 |--------|----------|
 | Started | 14 December 2026 |
-| Last Updated | 28 December 2026 |
+| Last Updated | 30 December 2026 |
 | Target | 450 Problems |
-| Problems Solved | 13 |
-| Remaining Problems | 437 |
-| Solved Independently | 11 |
+| Problems Solved | 14 |
+| Remaining Problems | 436 |
+| Solved Independently | 12 |
 | Solved with Hints | 2 |
 | Mistakes Documented | 22 |
 | LeetCode Problems Practiced | 3 |
 | Current Topic | Mathematics |
-| Next Milestone | 25 Problems (12 to go) |
-| Overall Progress | 2.89% |
+| Next Milestone | 25 Problems (11 to go) |
+| Overall Progress | 3.11% |
 
 ### Difficulty Breakdown
 
 | Difficulty | Target | Solved | Remaining |
 |------------|-------:|-------:|----------:|
-| 🟢 Easy | 150 | 12 | 138 |
+| 🟢 Easy | 150 | 13 | 137 |
 | 🟡 Medium | 220 | 1 | 219 |
 | 🔴 Hard | 80 | 0 | 80 |
-| **Total** | **450** | **13** | **437** |
+| **Total** | **450** | **14** | **436** |
 
 [View Complete Progress Tracker →](./PROGRESS.md)
 
@@ -76,7 +76,7 @@ I've solved **13 problems**, including my first Medium, [Reverse Integer](./01-M
 | # | Topic | Solved | Status |
 |---|-------|-------:|--------|
 | 00 | Foundations | — | ✅ Completed |
-| 01 | [Mathematics](./01-Mathematics/) | 13 | 🟡 In Progress |
+| 01 | [Mathematics](./01-Mathematics/) | 14 | 🟡 In Progress |
 | 02 | Patterns | 0 | ⬜ Pending |
 | 03 | Recursion | 0 | ⬜ Pending |
 | 04 | Bit Manipulation | 0 | ⬜ Pending |
@@ -123,6 +123,7 @@ I've solved **13 problems**, including my first Medium, [Reverse Integer](./01-M
 | 11 | Armstrong Number | 🟢 Easy | Math.pow(), Custom Power and Memoization | [Java](./01-Mathematics/ArmstrongNumber.java) |
 | 12 | [Reverse Integer — LC 7](https://leetcode.com/problems/reverse-integer/) | 🟡 Medium | Signed digit extraction and overflow checks | [Java](./01-Mathematics/ReverseInteger.java) |
 | 13 | Print All Divisors | 🟢 Easy | Full range, half range, factor pairs and sorted two-pass traversal | [Java](./01-Mathematics/PrintDivisors.java) |
+| 14 | Count Divisors | 🟢 Easy | Brute force and square-root pairs | [Java](./01-Mathematics/CountDivisors.java) |
 
 Both frequency problems share one Java file. The two reversal problems have different input ranges and overflow requirements.
 
@@ -191,7 +192,7 @@ flowchart TD
 - [x] Armstrong Numbers
 - [x] Reverse Integer with Overflow Handling
 - [x] Print All Divisors
-- [ ] Count Divisors
+- [x] Count Divisors
 - [ ] Prime Numbers
 - [ ] Sieve of Eratosthenes
 - [ ] GCD and Euclidean Algorithm
@@ -211,6 +212,7 @@ flowchart TD
 - Java integer division and remainder
 - Mathematical identity elements
 - Half reversal optimization
+- Perfect squares and square-root pairing
 
 ---
 
@@ -223,7 +225,7 @@ Whenever I make a mistake, misunderstand a concept or
 discover a better approach, I document it along with
 its correction and reasoning.
 
-So far, I have documented **22 mistakes while solving 13 problems.**
+So far, I have documented **22 mistakes while solving 14 problems.**
 
 ### Some Important Lessons
 
@@ -347,7 +349,8 @@ Data-Structures-and-Algorithms/
 │   ├── PalindromeNumber.java
 │   ├── ArmstrongNumber.java
 │   ├── ReverseInteger.java
-│   └── PrintDivisors.java
+│   ├── PrintDivisors.java
+│   └── CountDivisors.java
 │
 ├── Notes/
 │   └── Mistakes.md
@@ -561,7 +564,7 @@ feel free to follow along and solve these problems with me.
 
 **⭐ Star this repository if you find it helpful.**
 
-13 problems completed. 437 more to go.
+14 problems completed. 436 more to go.
 
 [Follow My Journey](https://github.com/heypratap) • [View Progress](./PROGRESS.md) • [Explore Mistakes](./Notes/Mistakes.md)
 
